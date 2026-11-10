@@ -1,0 +1,52 @@
+# Git and IDE
+.git
+.github
+.idea
+.vscode
+*.swp
+*.iml
+
+# Node / Frontend
+node_modules/
+.npm/
+
+# Backend build targets
+target/
+backend/target/
+
+# Sensitive configuration and local secrets
+**/*-local.yml
+**/*-local.yaml
+**/application-local.yml
+**/application-local.yaml
+**/.env*
+!**/.env.example
+**/*.key
+**/*.pem
+**/*.secret
+credentials.json
+secrets.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Non-backend assets and test suites
+tests/
+docs/
+data/
+artifacts/
+scratch/
+# Python build caches and tests (speech-service code is required by Dockerfile.unified)
+speech-service/__pycache__/
+speech-service/*/__pycache__/
+speech-service/*/*/__pycache__/
+speech-service/test_*.py
+scripts/
+*.csv
+*.json
+*.txt
+*.zip
+*.md
+!README.md
+repomix-output*.xml
