@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net; style-src-elem 'self' https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob: https:; connect-src 'self' https://cdn.jsdelivr.net http://localhost:8080 http://127.0.0.1:8080 https://*.up.railway.app https://*.onrender.com https://*.koyeb.app; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com">
+  <title>Chi Tiết Bài Học | Hán Ngữ &amp; Bộ Thủ</title>
+  <meta name="description" content="Học từ vựng và bộ thủ tiếng Trung theo lộ trình tuần tự chuẩn hóa HSK 3.0, ghi nhớ mặt chữ, phát âm Pinyin và ngữ nghĩa tiếng Việt.">
+
+  <!-- Verified Bootstrap 5.3.3 CSS via CDN with Authenticated Subresource Integrity (SRI) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Scholarly Brand Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>学</text></svg>">
+
+  <!-- Core Design Tokens & Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=20261029_03">
+
+  <!-- Runtime Environment Configuration -->
+  <script src="js/config.js"></script>
+</head>
+<body>
+
+  <!-- Accessible Skip Link (WCAG 2.2 SC 2.4.1) -->
+  <a href="#mainContent" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <!-- Global Header & Navigation Landmark -->
+  <header class="site-header">
+    <div class="container-xl">
+      <nav class="navbar navbar-expand-lg py-2" aria-label="Điều hướng chính của trang">
+        <!-- Brand identity -->
+        <a class="navbar-brand-custom" href="index.html">
+          <span class="brand-seal-mark" aria-hidden="true">字</span>
+          <span>Hán Ngữ &amp; Bộ Thủ</span>
+        </a>
+
+        <!-- Mobile Navigation Toggle -->
+        <button class="navbar-toggler border-0 p-2" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNavMenu" aria-controls="primaryNavMenu" aria-expanded="false" aria-label="Mở menu điều hướng">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation Links -->
+        <div class="collapse navbar-collapse" id="primaryNavMenu">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-1">
+            <li class="nav-item">
+              <a class="nav-link-custom" href="index.html">Trang chủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="radicals.html">Bộ thủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="vocabulary.html">Từ vựng</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom active" href="lessons.html" aria-current="page">Bài học</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="srs-review.html">Ôn tập</a>
+            </li>
+          </ul>
+
+          <!-- User Session / Navigation Actions (Authoritatively rendered by nav.js) -->
+          <div id="navAuthContainer" class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+            <a href="login.html" class="btn-chinese-secondary py-2 px-3 text-decoration-none">
+              Đăng nhập
+            </a>
+            <a href="register.html" class="btn-chinese-primary py-2 px-3 text-decoration-none">
+              Đăng ký
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Landmark -->
+  <main id="mainContent" class="py-4 py-md-5">
+    <div class="container-xl">
+
+      <!-- 3-State UI Container (Loading / Error + Neutral 404 message) -->
+      <div id="lessonDetailStateContainer" class="mb-4"></div>
+
+      <!-- Main Lesson Content Wrapper (Revealed when data is ready) -->
+      <div id="lessonDetailContent" class="d-none">
+        
+        <!-- Lesson Detail Header Section -->
+        <article class="lesson-detail-header mb-4">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge-status badge-status-approved d-none" id="detailStatusBadge"></span>
+                <span id="detailVocabCount" class="lesson-vocab-count-badge">0 từ vựng</span>
+              </div>
+              <h1 id="lessonDetailHeading" class="h2 fw-bold text-dark mb-1">Tiêu đề bài học</h1>
+              <p id="lessonDetailDescription" class="text-secondary small mb-2"></p>
+              <div class="small text-muted">
+                <span>Ngày cập nhật: </span>
+                <time id="detailLessonDate" datetime="">-</time>
+              </div>
+            </div>
+
+            <!-- Header Action Controls -->
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <a href="lessons.html" id="btnBackToReview" class="btn-chinese-outline py-2 px-3 text-decoration-none">
+                &larr; Danh mục Bài học
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Modern Unified 4-Room Quick Launch Bar -->
+        <section class="lesson-study-hub mb-5" aria-label="Trung tâm học tập và 4 chế độ luyện tập">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <div>
+              <h2 class="h5 fw-bold text-dark mb-1">Chế Độ Luyện Tập Chuẩn Hóa</h2>
+              <p class="text-secondary small mb-0">Lựa chọn 1 trong 4 phòng luyện tập tương ứng theo hệ thống Spaced Repetition (SRS).</p>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <!-- 1. Thẻ Ghi Nhớ -->
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="p-3 border rounded-3 bg-white h-100 d-flex flex-column justify-content-between text-center shadow-sm">
+                <div>
+                  <div class="fs-3 mb-2" aria-hidden="true">🎴</div>
+                  <h3 class="h6 fw-bold mb-1">Thẻ Ghi Nhớ</h3>
+                  <p class="small text-muted mb-3">Lật thẻ flashcard 2 mặt, nhận diện chữ Hán và kiểm tra trí nhớ.</p>
+                </div>
+                <a href="srs-review.html?mode=flashcard" id="btnLaunchFlashcard" class="btn-chinese-primary py-2 px-3 text-decoration-none d-block">
+                  Luyện Flashcard
+                </a>
+              </div>
+            </div>
+
+            <!-- 2. Luyện Viết -->
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="p-3 border rounded-3 bg-white h-100 d-flex flex-column justify-content-between text-center shadow-sm">
+                <div>
+                  <div class="fs-3 mb-2" aria-hidden="true">✍️</div>
+                  <h3 class="h6 fw-bold mb-1">Luyện Viết</h3>
+                  <p class="small text-muted mb-3">Tập viết từng nét chữ Hán thuận bút trên bảng vẽ tương tác.</p>
+                </div>
+                <a href="srs-review.html?mode=writing" id="btnLaunchWriting" class="btn-chinese-primary py-2 px-3 text-decoration-none d-block">
+                  Luyện Viết
+                </a>
+              </div>
+            </div>
+
+            <!-- 3. Luyện Nghe -->
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="p-3 border rounded-3 bg-white h-100 d-flex flex-column justify-content-between text-center shadow-sm">
+                <div>
+                  <div class="fs-3 mb-2" aria-hidden="true">🎧</div>
+                  <h3 class="h6 fw-bold mb-1">Luyện Nghe</h3>
+                  <p class="small text-muted mb-3">Luyện nghe phát âm chuẩn bản xứ và phản xạ nhận diện âm thanh.</p>
+                </div>
+                <a href="srs-review.html?mode=listening" id="btnLaunchListening" class="btn-chinese-primary py-2 px-3 text-decoration-none d-block">
+                  Luyện Nghe
+                </a>
+              </div>
+            </div>
+
+            <!-- 4. Luyện Đọc -->
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="p-3 border rounded-3 bg-white h-100 d-flex flex-column justify-content-between text-center shadow-sm">
+                <div>
+                  <div class="fs-3 mb-2" aria-hidden="true">📖</div>
+                  <h3 class="h6 fw-bold mb-1">Luyện Đọc</h3>
+                  <p class="small text-muted mb-3">Đọc to câu văn và nhận diện cao độ thanh điệu (Chao 5-scale).</p>
+                </div>
+                <a href="srs-review.html?mode=reading" id="btnLaunchReading" class="btn-chinese-primary py-2 px-3 text-decoration-none d-block">
+                  Luyện Đọc
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ordered Vocabulary / Radicals Sequence Section -->
+        <section aria-labelledby="lessonVocabHeading" class="mb-5">
+          <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+            <h2 id="lessonVocabHeading" class="h4 fw-bold text-dark mb-0">Nội Dung Chi Tiết</h2>
+            <span class="small text-secondary fst-italic" id="lessonSubHeading">Thứ tự chuẩn hóa theo lộ trình học tập</span>
+          </div>
+
+          <!-- Semantic Ordered List for Learning Items -->
+          <ol id="lessonVocabList" class="lesson-vocab-list" aria-label="Trình tự từ vựng bài học"></ol>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Global Academic Footer -->
+  <footer class="site-footer mt-auto py-4 border-top">
+    <div class="container-xl">
+      <div class="row align-items-center gy-3">
+        <div class="col-12 col-md-6 text-center text-md-start">
+          <p class="mb-0 text-secondary small">
+            &copy; 2026 Hệ Thống Học Hán Ngữ &amp; 214 Bộ Thủ Khang Hy. Bản quyền bảo lưu.
+          </p>
+        </div>
+        <div class="col-12 col-md-6 text-center text-md-end">
+          <ul class="list-inline mb-0 small">
+            <li class="list-inline-item"><a href="index.html" class="text-secondary text-decoration-none">Trang chủ</a></li>
+            <li class="list-inline-item">&middot;</li>
+            <li class="list-inline-item"><a href="radicals.html" class="text-secondary text-decoration-none">Bộ thủ</a></li>
+            <li class="list-inline-item">&middot;</li>
+            <li class="list-inline-item"><a href="vocabulary.html" class="text-secondary text-decoration-none">Từ vựng</a></li>
+            <li class="list-inline-item">&middot;</li>
+            <li class="list-inline-item"><a href="lessons.html" class="text-secondary text-decoration-none">Bài học</a></li>
+            <li class="list-inline-item">&middot;</li>
+            <li class="list-inline-item"><a href="srs-review.html" class="text-secondary text-decoration-none">Ôn tập</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3.3 Bundle with Popper via CDN with Verified SRI -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Page Logic Module (ESM with cache-busting version) -->
+  <script type="module" src="js/pages/lesson-detail-page.js?v=20261029_03"></script>
+</body>
+</html>

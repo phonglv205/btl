@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net; style-src-elem 'self' https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob: https:; connect-src 'self' https://cdn.jsdelivr.net http://localhost:8080 http://127.0.0.1:8080 https://*.up.railway.app https://*.onrender.com https://*.koyeb.app; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com">
+  <title>Hồ Sơ Cá Nhân | Nền Tảng Học Bộ Thủ & Từ Vựng Tiếng Trung</title>
+  <meta name="description" content="Quản lý thông tin hồ sơ cá nhân, xem vai trò học viên và theo dõi tài khoản học tiếng Trung.">
+
+  <!-- Verified Bootstrap 5.3.3 CSS via CDN with Authenticated Subresource Integrity (SRI) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Scholarly Brand Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>字</text></svg>">
+
+  <!-- Core Design Tokens & Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=20261029_03">
+
+  <!-- Runtime Environment Configuration (Task FE-REMEDIATION-03) -->
+  <script src="js/config.js"></script>
+</head>
+<body>
+
+  <!-- Accessible Skip Link (WCAG 2.2 SC 2.4.1) -->
+  <a href="#mainContent" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <!-- Global Header & Navigation Landmark -->
+  <header class="site-header">
+    <div class="container-xl">
+      <nav class="navbar navbar-expand-lg py-2" aria-label="Điều hướng chính của trang">
+        <!-- Brand identity -->
+        <a class="navbar-brand-custom" href="index.html">
+          <span class="brand-seal-mark" aria-hidden="true">字</span>
+          <span>Hán Ngữ &amp; Bộ Thủ</span>
+        </a>
+
+        <!-- Mobile Navigation Toggle -->
+        <button class="navbar-toggler border-0 p-2" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNavMenu" aria-controls="primaryNavMenu" aria-expanded="false" aria-label="Mở menu điều hướng">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation Links -->
+        <div class="collapse navbar-collapse" id="primaryNavMenu">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-1">
+            <li class="nav-item">
+              <a class="nav-link-custom" href="index.html">Trang chủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="radicals.html">Bộ thủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="vocabulary.html">Từ vựng</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="lessons.html">Bài học</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link-custom" href="srs-review.html">Ôn tập</a>
+            </li>
+          </ul>
+
+          <!-- User Session / Navigation Actions -->
+          <div id="navAuthContainer" class="d-flex align-items-center gap-2 mt-3 mt-lg-0"></div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Landmark -->
+  <main id="mainContent" class="main-content-wrapper py-5">
+    <div class="container-xl">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+
+          <!-- 3-State Dynamic Container (Loading / Error / Empty) -->
+          <div id="profileStateContainer" class="mb-4"></div>
+
+          <!-- Profile Card (Populated upon successful load) -->
+          <div id="profileCard" class="card-chinese p-4 p-md-5 d-none">
+            
+            <!-- Identity Meta (Accessibility & State Binding) -->
+            <div class="visually-hidden">
+              <h1 id="profileFullNameDisplay">Đang tải hồ sơ...</h1>
+              <span id="profileRoleBadge">Học viên</span>
+              <div id="profileEmailDisplay">---</div>
+              <img id="profileHeaderAvatarImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23F3EFEA' rx='40'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='32' fill='%2378716C'%3E学%3C/text%3E%3C/svg%3E" alt="">
+            </div>
+
+            <!-- Navigation Tabs (IA: Thông tin cá nhân | Cài đặt) -->
+            <ul class="nav nav-tabs mb-4 profile-nav-tabs" id="profileTabs" role="tablist" aria-label="Mục hồ sơ người dùng">
+              <li class="nav-item" role="presentation">
+                <button 
+                  class="nav-link active fw-semibold" 
+                  id="tabPersonalInfo" 
+                  data-bs-toggle="tab" 
+                  data-bs-target="#panePersonalInfo" 
+                  type="button" 
+                  role="tab" 
+                  aria-controls="panePersonalInfo" 
+                  aria-selected="true"
+                >
+                  <span class="d-inline-flex align-items-center gap-2">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>Thông tin cá nhân</span>
+                  </span>
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button 
+                  class="nav-link fw-semibold" 
+                  id="tabLearningSettings" 
+                  data-bs-toggle="tab" 
+                  data-bs-target="#paneLearningSettings" 
+                  type="button" 
+                  role="tab" 
+                  aria-controls="paneLearningSettings" 
+                  aria-selected="false"
+                >
+                  <span class="d-inline-flex align-items-center gap-2">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Cài đặt</span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+
+            <!-- Tab Content Panels -->
+            <div class="tab-content" id="profileTabContent">
+
+              <!-- ======================================================= -->
+              <!-- Tab 1: Thông tin cá nhân                               -->
+              <!-- ======================================================= -->
+              <div class="tab-pane fade show active" id="panePersonalInfo" role="tabpanel" aria-labelledby="tabPersonalInfo">
+                <!-- Profile Edit Section -->
+                <section aria-labelledby="profileEditHeading">
+                  <div class="mb-4">
+                    <h2 class="h5 fw-bold mb-1 text-dark" id="profileEditHeading">Chỉnh Sửa Thông Tin Cá Nhân</h2>
+                    <p class="text-secondary small mb-0">Cập nhật thông tin hiển thị và ảnh đại diện của bạn trên hệ thống.</p>
+                  </div>
+
+                  <!-- Profile Edit Global Alert -->
+                  <div id="profileGlobalAlert" class="alert alert-danger d-none mb-3" role="alert" aria-live="assertive"></div>
+
+                  <!-- Profile Edit Form -->
+                  <form id="profileEditForm" novalidate aria-labelledby="profileEditHeading">
+                    
+                    <!-- Ảnh đại diện Section -->
+                    <div class="mb-4">
+                      <label class="form-label fw-semibold text-dark mb-2">Ảnh đại diện</label>
+                      <div class="d-flex align-items-center gap-3 flex-wrap flex-sm-nowrap">
+                        <!-- Left: Avatar Preview Circle/Box (~80px) -->
+                        <div class="position-relative d-inline-block flex-shrink-0 profile-avatar-wrapper" id="profileAvatarDropZone" title="Nhấn hoặc kéo thả ảnh để đổi ảnh đại diện">
+                          <img 
+                            id="profileAvatarImg" 
+                            src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 fill=%22%23F3EFEA%22 rx=%228%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2232%22 fill=%22%2378716C%22>学</text></svg>" 
+                            alt="Ảnh đại diện người dùng" 
+                            class="rounded-3 border shadow-sm profile-avatar-img"
+                            style="width: 80px; height: 80px; object-fit: cover;"
+                          >
+                          <button type="button" class="profile-avatar-badge-btn" id="profileCameraOverlayBtn" title="Tải ảnh đại diện từ thiết bị" aria-label="Tải ảnh đại diện từ thiết bị">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                              <circle cx="12" cy="13" r="4"></circle>
+                            </svg>
+                          </button>
+                        </div>
+
+                        <!-- Right: Buttons and Format Specification -->
+                        <div class="d-flex flex-column gap-2">
+                          <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <button type="button" class="btn btn-sm btn-chinese-primary py-1 px-3 d-inline-flex align-items-center gap-1" id="profileChooseFileBtn" title="Chọn ảnh đại diện từ thiết bị">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="1" y1="3" x2="12" y2="15"></line></svg>
+                              <span>Tải ảnh mới</span>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-3 d-inline-flex align-items-center gap-1" id="profileRemoveAvatarBtn" title="Xóa ảnh và dùng biểu tượng mặc định">
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                              <span>Xóa ảnh</span>
+                            </button>
+                            <span id="profileAvatarPendingBadge" class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle d-none small">Ảnh mới (Chưa lưu)</span>
+                          </div>
+                          <div class="text-secondary small">Định dạng JPG, PNG, WebP (Tối đa 5MB).</div>
+                        </div>
+
+                        <input type="file" id="profileAvatarFileInput" accept="image/png, image/jpeg, image/webp" class="d-none" aria-label="Tải ảnh đại diện từ thiết bị">
+                        <button type="button" id="profileFormChooseFileBtn" class="d-none" aria-hidden="true" tabindex="-1"></button>
+                      </div>
+                    </div>
+
+                    <!-- Input Fields (2-column layout on desktop: row g-3) -->
+                    <div class="row g-3 mb-4">
+                      <!-- Column 1: Họ và tên * -->
+                      <div class="col-12 col-md-6">
+                        <label for="profileFullNameInput" class="form-label fw-semibold text-dark">
+                          Họ và tên <span class="text-danger" aria-hidden="true">*</span>
+                        </label>
+                        <input 
+                          type="text" 
+                          id="profileFullNameInput" 
+                          name="fullName" 
+                          class="form-control" 
+                          autocomplete="name"
+                          required 
+                          aria-required="true"
+                          maxlength="100"
+                          aria-describedby="profileFullNameError"
+                          placeholder="Nhập họ và tên"
+                        >
+                        <div id="profileFullNameError" class="invalid-feedback d-none" role="alert"></div>
+                      </div>
+
+                      <!-- Column 2: Email đăng nhập (Readonly/Disabled with lock icon) -->
+                      <div class="col-12 col-md-6">
+                        <label for="profileEmailInput" class="form-label fw-semibold text-dark">
+                          Email đăng nhập <span class="text-secondary small fw-normal">(🔒 Không đổi)</span>
+                        </label>
+                        <div class="input-group">
+                          <span class="input-group-text bg-light text-secondary border-end-0" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                          </span>
+                          <input 
+                            type="email" 
+                            id="profileEmailInput" 
+                            class="form-control bg-light border-start-0 text-muted" 
+                            readonly 
+                            disabled 
+                            value="" 
+                            placeholder="email@example.com"
+                            aria-label="Email đăng nhập (🔒 Không đổi)"
+                          >
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Divider Line -->
+                    <hr class="my-4 border-secondary-subtle">
+
+                    <!-- Form Action Buttons -->
+                    <div class="d-flex align-items-center gap-2">
+                      <button type="submit" id="profileSaveBtn" class="btn-chinese-primary py-2 px-4 d-flex align-items-center gap-2">
+                        <span class="btn-text">Lưu thay đổi</span>
+                        <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+                      </button>
+                      <button type="button" id="profileResetBtn" class="btn btn-outline-secondary py-2 px-3">
+                        Khôi phục
+                      </button>
+                    </div>
+                  </form>
+                </section>
+              </div>
+
+              <!-- ======================================================= -->
+              <!-- Tab 2: Cài đặt (Học tập & SRS | Tài khoản)              -->
+              <!-- ======================================================= -->
+              <div class="tab-pane fade" id="paneLearningSettings" role="tabpanel" aria-labelledby="tabLearningSettings">
+                
+                <!-- Section Header -->
+                <div class="mb-4">
+                  <h2 class="h5 fw-bold text-dark mb-1">Cài Đặt Ứng Dụng</h2>
+                  <p class="text-secondary small mb-0">Tùy chỉnh nhịp độ học tập cá nhân và cấu hình trải nghiệm học viên.</p>
+                </div>
+
+                <!-- Nhóm 1: Mục tiêu từ mới mỗi ngày -->
+                <div class="settings-group-card" id="srs-settings-card">
+                  <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="brand-seal-mark" aria-hidden="true" style="width: 26px; height: 26px; font-size: 0.85rem;">学</span>
+                    <div>
+                      <h3 class="h6 fw-bold text-dark mb-0" id="srsSettingsHeading">Mục tiêu từ mới mỗi ngày</h3>
+                      <div class="text-secondary small">Cấu hình số từ vựng hoặc bộ thủ mới học mỗi ngày</div>
+                    </div>
+                  </div>
+
+                  <!-- SRS Settings Form -->
+                  <form id="profileSrsSettingsForm" novalidate aria-labelledby="srsSettingsHeading">
+                    
+                    <!-- Presets quick-picker -->
+                    <div class="mb-3">
+                      <label class="form-label text-secondary small fw-semibold text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.05em;">
+                        Gợi ý nhịp học nhanh
+                      </label>
+                      <div class="srs-preset-chips d-flex flex-wrap gap-2" role="group" aria-label="Gợi ý nhịp học">
+                        <button type="button" class="srs-preset-chip" data-preset="10" title="Khởi động 10 thẻ mỗi ngày">
+                          🌱 10 thẻ <span class="text-muted small ms-1">(Nhẹ nhàng)</span>
+                        </button>
+                        <button type="button" class="srs-preset-chip active" data-preset="20" title="Khuyên dùng 20 thẻ mỗi ngày">
+                          🎯 20 thẻ <span class="text-muted small ms-1">(Tiêu chuẩn)</span>
+                        </button>
+                        <button type="button" class="srs-preset-chip" data-preset="30" title="Tăng tốc 30 thẻ mỗi ngày">
+                          ⚡ 30 thẻ <span class="text-muted small ms-1">(Tăng tốc)</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- newCardsPerDay input -->
+                    <div class="mb-3" style="max-width: 440px;">
+                      <label for="srsNewCardsPerDayInput" class="form-label fw-semibold text-dark">
+                        Số thẻ mới mỗi ngày <span class="text-danger" aria-hidden="true">*</span>
+                      </label>
+                      <div class="input-group">
+                        <button type="button" class="btn btn-chinese-outline px-3" id="btnDecrementNewCards" aria-label="Giảm 5 thẻ">−</button>
+                        <input 
+                          type="number" 
+                          id="srsNewCardsPerDayInput" 
+                          name="newCardsPerDay" 
+                          class="form-control text-center fw-bold" 
+                          min="1" 
+                          max="100" 
+                          step="1" 
+                          inputmode="numeric" 
+                          required 
+                          aria-describedby="srsNewCardsPerDayHelp srsNewCardsPerDayError"
+                        >
+                        <button type="button" class="btn btn-chinese-outline px-3" id="btnIncrementNewCards" aria-label="Tăng 5 thẻ">+</button>
+                        <span class="input-group-text bg-light text-secondary small">thẻ / ngày</span>
+                      </div>
+                      <div id="srsNewCardsPerDayHelp" class="form-text text-secondary small mt-1">
+                        Số từ mới nạp vào lộ trình học mỗi ngày.
+                      </div>
+                      <div id="srsNewCardsPerDayError" class="invalid-feedback d-none" role="alert"></div>
+                    </div>
+
+                    <!-- Form Actions & Status -->
+                    <div class="d-flex align-items-center gap-3 flex-wrap pt-2">
+                      <button type="submit" id="btnSaveSrsSettings" class="btn-chinese-primary py-2 px-4 d-inline-flex align-items-center gap-2">
+                        <span class="btn-text">Lưu cài đặt học tập</span>
+                        <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+                      </button>
+                      <button type="button" id="btnResetSrsSettings" class="btn-chinese-outline py-2 px-3">
+                        Khôi phục
+                      </button>
+                      <div id="srsSettingsStatus" class="small" role="status" aria-live="polite"></div>
+                    </div>
+                  </form>
+
+                  <!-- Direct shortcuts to SRS Review and Dashboard -->
+                  <div class="mt-4 pt-3 border-top d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 text-secondary small">
+                    <span>Xem hiệu quả học tập:</span>
+                    <div class="d-flex gap-3">
+                      <a href="srs-dashboard.html" class="link-chinese text-decoration-none fw-semibold d-inline-flex align-items-center gap-1">
+                        <span>📊 Tiến độ học tập</span>
+                      </a>
+                      <span class="text-muted" aria-hidden="true">&bull;</span>
+                      <a href="srs-review.html" class="link-chinese text-decoration-none fw-semibold d-inline-flex align-items-center gap-1">
+                        <span>🎴 Phòng ôn tập</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Nhóm 2: Âm thanh & Phát âm -->
+                <div class="settings-group-card" id="audio-settings-card">
+                  <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="brand-seal-mark" aria-hidden="true" style="width: 26px; height: 26px; font-size: 0.85rem;">音</span>
+                    <div>
+                      <h3 class="h6 fw-bold text-dark mb-0">Âm thanh &amp; Phát âm</h3>
+                      <div class="text-secondary small">Cấu hình giọng đọc và phát âm mẫu tiếng Trung</div>
+                    </div>
+                  </div>
+
+                  <div class="row g-3">
+                    <div class="col-12 col-md-7">
+                      <div class="form-check form-switch mt-1">
+                        <input class="form-check-input" type="checkbox" role="switch" id="settingAutoPronounce" checked>
+                        <label class="form-check-label fw-semibold text-dark" for="settingAutoPronounce">
+                          Tự động phát âm khi xem thẻ
+                        </label>
+                        <div class="form-text text-secondary small">
+                          Tự động phát âm thanh khi hiển thị từ mới hoặc lật thẻ Flashcard.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-md-5">
+                      <label for="settingSpeechRate" class="form-label fw-semibold text-dark">
+                        Tốc độ phát âm
+                      </label>
+                      <select id="settingSpeechRate" class="form-select">
+                        <option value="0.8">0.8 - Chậm</option>
+                        <option value="1.0" selected>1.0 - Chuẩn</option>
+                        <option value="1.2">1.2 - Nhanh</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Nhóm 3: Hiển thị & Luyện viết -->
+                <div class="settings-group-card" id="writing-settings-card">
+                  <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="brand-seal-mark" aria-hidden="true" style="width: 26px; height: 26px; font-size: 0.85rem;">书</span>
+                    <div>
+                      <h3 class="h6 fw-bold text-dark mb-0">Hiển thị &amp; Luyện viết</h3>
+                      <div class="text-secondary small">Cấu hình ô chữ Mễ và trợ giúp khi tập viết chữ Hán</div>
+                    </div>
+                  </div>
+
+                  <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-6">
+                      <div class="form-check form-switch mt-1">
+                        <input class="form-check-input" type="checkbox" role="switch" id="settingShowOutline" checked>
+                        <label class="form-check-label fw-semibold text-dark" for="settingShowOutline">
+                          Hiện nét mờ gợi ý trong luyện nét/viết
+                        </label>
+                        <div class="form-text text-secondary small">
+                          Hiển thị đường nét mờ chỉ dẫn nét bút trong ô chữ.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                      <div class="form-check form-switch mt-1">
+                        <input class="form-check-input" type="checkbox" role="switch" id="settingAutoReplayStrokes">
+                        <label class="form-check-label fw-semibold text-dark" for="settingAutoReplayStrokes">
+                          Tự động phát lại nét khi mở chữ mới
+                        </label>
+                        <div class="form-text text-secondary small">
+                          Tự động minh họa hoạt ảnh từng nét khi nạp chữ mới.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                      <label for="settingGridSize" class="form-label fw-semibold text-dark">
+                        Kích thước ô chữ Mễ
+                      </label>
+                      <select id="settingGridSize" class="form-select">
+                        <option value="standard" selected>Chuẩn (170px)</option>
+                        <option value="large">Lớn (200px)</option>
+                      </select>
+                      <div class="form-text text-secondary small">
+                        Kích thước ô lưới chữ Mễ khi luyện viết.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="d-flex align-items-center gap-3 flex-wrap pt-3 border-top">
+                    <button type="button" id="btnSaveDisplayAudioSettings" class="btn-chinese-primary py-2 px-4 d-inline-flex align-items-center gap-2">
+                      <span class="btn-text">Lưu cài đặt hiển thị &amp; âm thanh</span>
+                    </button>
+                    <div id="displayAudioSettingsStatus" class="small" role="status" aria-live="polite"></div>
+                  </div>
+                </div>
+
+
+                <!-- Group 5: Bảo Mật Tài Khoản -->
+                <div class="settings-group-card" id="account-security-card">
+                  <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="brand-seal-mark" aria-hidden="true" style="width: 26px; height: 26px; font-size: 0.85rem;">密</span>
+                    <div>
+                      <h3 class="h6 fw-bold text-dark mb-0">Bảo Mật Tài Khoản</h3>
+                      <div class="text-secondary small">Đổi mật khẩu định kỳ để nâng cao tính an toàn cho tài khoản</div>
+                    </div>
+                  </div>
+
+                  <form id="changePasswordForm" novalidate>
+                    <div id="changePasswordGlobalAlert" class="mb-3 d-none" role="alert" aria-live="assertive"></div>
+
+                    <div class="mb-3">
+                      <label for="currentPasswordInput" class="form-label fw-semibold text-dark">
+                        Mật khẩu hiện tại <span class="text-danger">*</span>
+                      </label>
+                      <div class="input-group">
+                        <input type="password" class="form-control" id="currentPasswordInput" name="currentPassword" autocomplete="current-password" required placeholder="Nhập mật khẩu hiện tại">
+                        <button class="btn btn-outline-secondary toggle-password-btn" type="button" id="toggleCurrentPasswordBtn" aria-label="Hiện mật khẩu" title="Hiện mật khẩu">
+                          <svg class="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                          </svg>
+                          <svg class="eye-off-icon d-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                          </svg>
+                        </button>
+                      </div>
+                      <div class="invalid-feedback" id="currentPasswordFeedback"></div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="newPasswordInput" class="form-label fw-semibold text-dark">
+                        Mật khẩu mới <span class="text-danger">*</span>
+                      </label>
+                      <div class="input-group">
+                        <input type="password" class="form-control" id="newPasswordInput" name="newPassword" autocomplete="new-password" minlength="6" maxlength="100" required placeholder="Tối thiểu 6 ký tự">
+                        <button class="btn btn-outline-secondary toggle-password-btn" type="button" id="toggleNewPasswordBtn" aria-label="Hiện mật khẩu" title="Hiện mật khẩu">
+                          <svg class="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                          </svg>
+                          <svg class="eye-off-icon d-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                          </svg>
+                        </button>
+                      </div>
+                      <div class="form-text text-secondary small">Mật khẩu mới phải từ 6 đến 100 ký tự và không được trùng với mật khẩu hiện tại.</div>
+                      <div class="invalid-feedback" id="newPasswordFeedback"></div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="confirmNewPasswordInput" class="form-label fw-semibold text-dark">
+                        Xác nhận mật khẩu mới <span class="text-danger">*</span>
+                      </label>
+                      <div class="input-group">
+                        <input type="password" class="form-control" id="confirmNewPasswordInput" name="confirmNewPassword" autocomplete="new-password" minlength="6" maxlength="100" required placeholder="Nhập lại mật khẩu mới">
+                        <button class="btn btn-outline-secondary toggle-password-btn" type="button" id="toggleConfirmNewPasswordBtn" aria-label="Hiện mật khẩu" title="Hiện mật khẩu">
+                          <svg class="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                          </svg>
+                          <svg class="eye-off-icon d-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                          </svg>
+                        </button>
+                      </div>
+                      <div class="invalid-feedback" id="confirmNewPasswordFeedback"></div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3 flex-wrap pt-2">
+                      <button type="submit" id="btnChangePassword" class="btn-chinese-primary py-2 px-4 d-inline-flex align-items-center gap-2">
+                        <span class="btn-text">Đổi mật khẩu</span>
+                        <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+                      </button>
+                      <button type="button" id="btnResetPasswordForm" class="btn-chinese-outline py-2 px-3">
+                        Làm lại
+                      </button>
+                    </div>
+                  </form>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Toast Notification Container (WCAG 2.2 SC 4.1.3) -->
+  <div id="toastContainer" class="toast-container-custom" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Global Semantic Footer Landmark -->
+  <footer class="site-footer">
+    <div class="container-xl">
+      <div class="row align-items-center g-3">
+        <div class="col-md-6 text-center text-md-start">
+          <div class="fw-semibold text-dark mb-1">Hệ Thống Học Bộ Thủ &amp; Từ Vựng Tiếng Trung</div>
+          <div class="small">Xây dựng trên nền tảng HTML5 ngữ nghĩa, CSS Tokens và Vanilla JS chuẩn mực.</div>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <div class="small">Tuân thủ tiêu chuẩn tiếp cận W3C WCAG 2.2 Level AA &bull; Zero-Build Architecture</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Verified Bootstrap 5.3.3 JS Bundle with Authenticated SRI -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Profile Page Controller -->
+  <script type="module" src="js/pages/profile-page.js?v=20261029_03"></script>
+
+</body>
+</html>

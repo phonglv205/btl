@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net; style-src-elem 'self' https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob: https:; connect-src 'self' https://cdn.jsdelivr.net http://localhost:8080 http://127.0.0.1:8080 https://*.up.railway.app https://*.onrender.com https://*.koyeb.app; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com">
+  <title>Đăng Nhập | Nền Tảng Học Bộ Thủ & Từ Vựng Tiếng Trung</title>
+  <meta name="description" content="Đăng nhập vào tài khoản học tiếng Trung để tiếp tục lộ trình 214 bộ thủ Khang Hy và ôn tập từ vựng với thuật toán SRS.">
+
+  <!-- Verified Bootstrap 5.3.3 CSS via CDN with Authenticated Subresource Integrity (SRI) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Scholarly Brand Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>字</text></svg>">
+
+  <!-- Core Design Tokens & Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=20261029_03">
+
+  <!-- Runtime Environment Configuration (Task FE-REMEDIATION-03) -->
+  <script src="js/config.js"></script>
+</head>
+<body>
+
+  <!-- Accessible Skip Link (WCAG 2.2 SC 2.4.1) -->
+  <a href="#mainContent" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <!-- Global Header & Navigation Landmark -->
+  <header class="site-header">
+    <div class="container-xl">
+      <nav class="navbar navbar-expand-lg py-2" aria-label="Điều hướng chính của trang">
+        <!-- Brand identity -->
+        <a class="navbar-brand-custom" href="index.html">
+          <span class="brand-seal-mark" aria-hidden="true">字</span>
+          <span>Hán Ngữ &amp; Bộ Thủ</span>
+        </a>
+
+        <!-- Mobile Navigation Toggle -->
+        <button class="navbar-toggler border-0 p-2" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNavMenu" aria-controls="primaryNavMenu" aria-expanded="false" aria-label="Mở menu điều hướng">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation Links -->
+        <div class="collapse navbar-collapse" id="primaryNavMenu">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-1">
+            <li class="nav-item">
+              <a class="nav-link-custom" href="index.html">Trang chủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="radicals.html">Bộ thủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="vocabulary.html">Từ vựng</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="lessons.html">Bài học</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link-custom" href="srs-review.html">Ôn tập</a>
+            </li>
+          </ul>
+
+          <!-- User Session / Navigation Actions -->
+          <div id="navAuthContainer" class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+            <a href="login.html" class="btn-chinese-secondary py-2 px-3 text-decoration-none active" aria-current="page">
+              Đăng nhập
+            </a>
+            <a href="register.html" class="btn-chinese-primary py-2 px-3 text-decoration-none">
+              Đăng ký
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Landmark -->
+  <main id="mainContent" class="main-content-wrapper py-5">
+    <div class="container-xl">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-5">
+          <div class="card-chinese p-4 p-md-5">
+            <div class="text-center mb-3">
+              <span class="brand-seal-mark" aria-hidden="true" style="width: 48px; height: 48px; font-size: 1.75rem;">字</span>
+            </div>
+            
+            <h1 class="h3 fw-bold text-center mb-2" id="loginHeading">Đăng Nhập</h1>
+            <p class="text-secondary text-center small mb-4">Tiếp tục hành trình học 214 bộ thủ và từ vựng tiếng Trung</p>
+
+            <!-- Status Notice Container (Session expired / Registration success) -->
+            <div id="loginStatusNotice" class="mb-3 d-none" role="status" aria-live="polite"></div>
+
+            <!-- Global Alert Container -->
+            <div id="loginGlobalAlert" class="alert alert-danger d-none mb-3" role="alert" aria-live="assertive"></div>
+
+            <!-- Accessible Login Form -->
+            <form id="loginForm" novalidate aria-labelledby="loginHeading">
+              <!-- Field: Email or Phone -->
+              <div class="mb-3">
+                <label for="loginEmail" class="form-label fw-semibold">
+                  Email đăng nhập <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="loginEmail" 
+                  name="emailOrPhone" 
+                  class="form-control" 
+                  autocomplete="username" 
+                  required 
+                  aria-required="true"
+                  aria-describedby="loginEmailError"
+                  placeholder="name@example.com"
+                >
+                <div id="loginEmailError" class="invalid-feedback d-none" role="alert"></div>
+              </div>
+
+              <!-- Field: Password -->
+              <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <label for="loginPassword" class="form-label fw-semibold mb-0">
+                    Mật khẩu <span class="text-danger" aria-hidden="true">*</span>
+                  </label>
+                  <a href="#forgotPasswordModal" id="forgotPasswordLink" class="small text-decoration-none" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal" style="color: var(--color-accent-primary);">
+                    Quên mật khẩu?
+                  </a>
+                </div>
+                <div class="input-group">
+                  <input 
+                    type="password" 
+                    id="loginPassword" 
+                    name="password" 
+                    class="form-control" 
+                    autocomplete="current-password" 
+                    required 
+                    aria-required="true"
+                    aria-describedby="loginPasswordError"
+                    placeholder="Nhập mật khẩu"
+                  >
+                  <button 
+                    class="btn btn-outline-secondary toggle-password-btn" 
+                    type="button" 
+                    id="toggleLoginPasswordBtn"
+                    aria-label="Hiện mật khẩu"
+                    title="Hiện mật khẩu"
+                  >
+                    <svg class="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="eye-off-icon d-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                  </button>
+                </div>
+                <div id="loginPasswordError" class="invalid-feedback d-none" role="alert"></div>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" id="loginSubmitBtn" class="btn-chinese-primary w-100 py-2 d-flex align-items-center justify-content-center gap-2">
+                <span class="btn-text">Đăng nhập</span>
+                <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+              </button>
+            </form>
+
+            <!-- Card Footer Switch Link -->
+            <div class="text-center mt-4 pt-3 border-top">
+              <span class="text-secondary small">Chưa có tài khoản?</span>
+              <a href="register.html" class="fw-semibold text-decoration-none ms-1" style="color: var(--color-accent-primary);">Đăng ký ngay</a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- Modal Khôi Phục Mật Khẩu Tự Phục Vụ (Self-Service Password Reset - Model A) -->
+  <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content card-chinese border-0 shadow">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold d-flex align-items-center gap-2" id="forgotPasswordModalLabel">
+            <span aria-hidden="true">🔑</span> Khôi Phục Mật Khẩu
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body p-4">
+          <!-- Step 1: Request Reset Code -->
+          <div id="forgotStep1Section">
+            <p class="text-secondary small mb-3">
+              Nhập email tài khoản đã đăng ký. Hệ thống sẽ cấp mã xác thực để bạn tự đặt lại mật khẩu mới.
+            </p>
+            <div id="forgotStep1Alert" class="alert d-none small py-2 px-3 mb-3" role="alert"></div>
+            <form id="forgotStep1Form" novalidate>
+              <div class="mb-3">
+                <label for="forgotEmailInput" class="form-label small fw-semibold text-secondary mb-1">
+                  Email đã đăng ký <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <input type="email" id="forgotEmailInput" class="form-control" placeholder="vd: learner@example.com" required autocomplete="email">
+                <div id="forgotEmailError" class="invalid-feedback d-none" role="alert"></div>
+              </div>
+              <button type="submit" id="btnSendResetCode" class="btn-chinese-primary w-100 py-2 d-flex align-items-center justify-content-center gap-2">
+                <span class="btn-text">Gửi mã xác nhận</span>
+                <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Step 2: Verify Code (Only Code Input) -->
+          <div id="forgotStep2Section" class="d-none">
+            <div class="alert alert-info py-2 px-3 small mb-3 d-flex align-items-start gap-2">
+              <span aria-hidden="true">📨</span>
+              <div>
+                Mã xác nhận 6 chữ số đã được gửi tới <strong id="forgotTargetEmailDisplay"></strong>. Vui lòng kiểm tra hộp thư (kể cả mục Thư rác/Spam).
+              </div>
+            </div>
+            <div id="forgotStep2Alert" class="alert d-none small py-2 px-3 mb-3" role="alert"></div>
+            <form id="forgotStep2Form" novalidate>
+              <div class="mb-3">
+                <label for="forgotCodeInput" class="form-label small fw-semibold text-secondary mb-1">
+                  Mã xác nhận (6 chữ số) <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <input type="text" id="forgotCodeInput" class="form-control font-monospace text-center fs-5" maxlength="6" inputmode="numeric" placeholder="••••••" required autocomplete="one-time-code">
+                <div id="forgotCodeError" class="invalid-feedback d-none" role="alert"></div>
+                <div class="d-flex justify-content-end mt-2">
+                  <button type="button" id="btnResendResetCode" class="btn btn-link btn-sm py-1 px-2 text-decoration-none" style="color: var(--color-accent-primary); min-height: 32px;">
+                    Gửi lại mã
+                  </button>
+                </div>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" id="btnBackToStep1" class="btn btn-outline-secondary py-2 flex-grow-1">Quay lại</button>
+                <button type="submit" id="btnVerifyResetCode" class="btn-chinese-primary py-2 flex-grow-1 d-flex align-items-center justify-content-center gap-2">
+                  <span class="btn-text">Xác thực mã</span>
+                  <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Step 3: Set New Password (Only Shown After Valid Code) -->
+          <div id="forgotStep3Section" class="d-none">
+            <div class="alert alert-success py-2 px-3 small mb-3 d-flex align-items-center gap-2">
+              <span aria-hidden="true">✓</span>
+              <div>Mã xác thực hợp lệ! Hãy nhập mật khẩu mới của bạn.</div>
+            </div>
+            <div id="forgotStep3Alert" class="alert d-none small py-2 px-3 mb-3" role="alert"></div>
+            <form id="forgotStep3Form" novalidate>
+              <div class="mb-3">
+                <label for="forgotNewPasswordInput" class="form-label small fw-semibold text-secondary mb-1">
+                  Mật khẩu mới <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <div class="input-group">
+                  <input type="password" id="forgotNewPasswordInput" class="form-control" minlength="6" maxlength="100" placeholder="Tối thiểu 6 ký tự" required autocomplete="new-password">
+                  <button 
+                    class="btn btn-outline-secondary toggle-password-btn" 
+                    type="button" 
+                    id="toggleForgotNewPassBtn"
+                    aria-label="Hiện mật khẩu"
+                    title="Hiện mật khẩu"
+                  >
+                    <svg class="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="eye-off-icon d-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                  </button>
+                </div>
+                <div id="forgotNewPasswordError" class="invalid-feedback d-none" role="alert"></div>
+              </div>
+              <div class="mb-3">
+                <label for="forgotConfirmPasswordInput" class="form-label small fw-semibold text-secondary mb-1">
+                  Nhập lại mật khẩu mới <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <div class="input-group">
+                  <input type="password" id="forgotConfirmPasswordInput" class="form-control" minlength="6" maxlength="100" placeholder="Nhập lại mật khẩu mới" required autocomplete="new-password">
+                  <button 
+                    class="btn btn-outline-secondary toggle-password-btn" 
+                    type="button" 
+                    id="toggleForgotConfirmPassBtn"
+                    aria-label="Hiện mật khẩu"
+                    title="Hiện mật khẩu"
+                  >
+                    <svg class="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="eye-off-icon d-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                  </button>
+                </div>
+                <div id="forgotConfirmPasswordError" class="invalid-feedback d-none" role="alert"></div>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" id="btnBackToStep2" class="btn btn-outline-secondary py-2 flex-grow-1">Quay lại</button>
+                <button type="submit" id="btnSubmitResetPassword" class="btn-chinese-primary py-2 flex-grow-1 d-flex align-items-center justify-content-center gap-2">
+                  <span class="btn-text">Đặt lại mật khẩu</span>
+                  <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Step 4: Success Result -->
+          <div id="forgotSuccessSection" class="d-none text-center py-3">
+            <div class="fs-1 text-success mb-2">✓</div>
+            <h6 class="fw-bold text-dark mb-2">Đặt Lại Mật Khẩu Thành Công!</h6>
+            <p class="text-secondary small mb-3">
+              Mật khẩu mới đã được cập nhật an toàn. Hãy đăng nhập bằng mật khẩu mới của bạn.
+            </p>
+            <button type="button" id="btnGoToLogin" class="btn-chinese-primary py-2 px-4" data-bs-dismiss="modal">
+              Đăng nhập ngay
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Toast Notification Container (WCAG 2.2 SC 4.1.3) -->
+  <div id="toastContainer" class="toast-container-custom" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Global Semantic Footer Landmark -->
+  <footer class="site-footer">
+    <div class="container-xl">
+      <div class="row align-items-center g-3">
+        <div class="col-md-6 text-center text-md-start">
+          <div class="fw-semibold text-dark mb-1">Hệ Thống Học Bộ Thủ &amp; Từ Vựng Tiếng Trung</div>
+          <div class="small">Xây dựng trên nền tảng HTML5 ngữ nghĩa, CSS Tokens và Vanilla JS chuẩn mực.</div>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <div class="small">Tuân thủ tiêu chuẩn tiếp cận W3C WCAG 2.2 Level AA &bull; Zero-Build Architecture</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Verified Bootstrap 5.3.3 JS Bundle with Authenticated SRI -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Authentication Page Controller -->
+  <script type="module" src="js/pages/auth-page.js?v=20261125_01"></script>
+
+</body>
+</html>

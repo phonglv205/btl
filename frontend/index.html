@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net; style-src-elem 'self' https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob: https:; connect-src 'self' https://cdn.jsdelivr.net http://localhost:8080 http://127.0.0.1:8080 https://*.up.railway.app https://*.onrender.com https://*.koyeb.app; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com">
+  <title>Nền Tảng Học Bộ Thủ &amp; Từ Vựng Tiếng Trung | Hán Ngữ &amp; SRS</title>
+  <meta name="description" content="Học 214 bộ thủ Khang Hy, 1.068 từ vựng HSK 1–3 qua 50 bài học bài bản, luyện viết nét chữ trên ô mễ tự và ghi nhớ dài hạn cùng thuật toán lặp lại ngắt quãng SRS SM-2.">
+
+  <!-- Verified Bootstrap 5.3.3 CSS via CDN with Authenticated Subresource Integrity (SRI) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Scholarly Brand Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>字</text></svg>">
+
+  <!-- Core Design Tokens & Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=20261029_03">
+
+  <!-- Runtime Environment Configuration (Task FE-REMEDIATION-03) -->
+  <script src="js/config.js"></script>
+</head>
+<body>
+
+  <!-- Accessible Skip Link (WCAG 2.2 SC 2.4.1) -->
+  <a href="#mainContent" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <!-- Global Header & Navigation Landmark -->
+  <header class="site-header">
+    <div class="container-xl">
+      <nav class="navbar navbar-expand-lg py-2" aria-label="Điều hướng chính của trang">
+        <!-- Brand identity -->
+        <a class="navbar-brand-custom" href="index.html">
+          <span class="brand-seal-mark" aria-hidden="true">字</span>
+          <span>Hán Ngữ &amp; Bộ Thủ</span>
+        </a>
+
+        <!-- Mobile Navigation Toggle -->
+        <button class="navbar-toggler border-0 p-2" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNavMenu" aria-controls="primaryNavMenu" aria-expanded="false" aria-label="Mở menu điều hướng">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation Links -->
+        <div class="collapse navbar-collapse" id="primaryNavMenu">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-1">
+            <li class="nav-item">
+              <a class="nav-link-custom active" href="index.html" aria-current="page">Trang chủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="radicals.html">Bộ thủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="vocabulary.html">Từ vựng</a>
+            </li>
+                        <li class="nav-item">
+              <a class="nav-link-custom" href="lessons.html">Bài học</a>
+            </li>
+<li class="nav-item">
+              <a class="nav-link-custom" href="srs-review.html">Ôn tập</a>
+            </li>
+          </ul>
+
+          <!-- User Session / Navigation Actions -->
+          <div id="navAuthContainer" class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+            <a href="login.html" class="btn-chinese-secondary py-2 px-3 text-decoration-none">
+              Đăng nhập
+            </a>
+            <a href="register.html" class="btn-chinese-primary py-2 px-3 text-decoration-none">
+              Đăng ký
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Landmark -->
+  <main id="mainContent" class="main-content-wrapper">
+    <div class="container-xl">
+      
+      <!-- Primary Title and Hero Presentation -->
+      <section class="mb-5" aria-labelledby="pageHeroHeading">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <h1 id="pageHeroHeading" class="display-6 fw-bold mb-3">
+              Nền Tảng Học Bộ Thủ &amp; Từ Vựng Tiếng Trung Bài Bản
+            </h1>
+            <p class="lead mb-4 text-secondary">
+              Hệ thống hóa toàn diện tiếng Trung theo chuẩn HSK 3.0: bắt đầu từ 214 Bộ thủ Khang Hy, làm chủ 1.000 từ vựng qua 50 bài học, rèn luyện nét vẽ chuẩn mực và khắc sâu trí nhớ dài hạn cùng thuật toán lặp lại ngắt quãng SRS SM-2.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="lessons.html" class="btn-chinese-primary">
+                Khám phá 50 bài học
+              </a>
+              <a href="register.html" id="heroAuthCtaBtn" class="btn-chinese-outline">
+                Bắt đầu học ngay
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <!-- Scholarly Character Card Anchor -->
+            <div class="card-chinese text-center p-4">
+              <span class="hanviet-text d-block mb-1">Mẫu tự điển hình &bull; HSK 1</span>
+              <div class="cjk-character cjk-hero text-dark mb-1" aria-label="Chữ Hán: Học, phát âm xué">学</div>
+              <div class="pinyin-text fs-5 mb-1">xué</div>
+              <div class="fw-semibold text-dark mb-1">Âm Hán-Việt: HỌC</div>
+              <p class="small text-muted mb-2">Ý nghĩa: Học tập, nghiên cứu, tiếp thu kiến thức</p>
+              <div>
+                <button type="button" id="heroAudioBtn" class="btn btn-sm btn-chinese-outline d-inline-flex align-items-center gap-1 py-1 px-3" aria-label="Nghe phát âm chữ Học xué" title="Nghe phát âm">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="me-1">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  </svg>
+                  <span>Nghe phát âm</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Platform Features & Value Pillars -->
+      <section class="mb-5" aria-labelledby="featuresHeading">
+        <div class="border-top pt-5">
+          <div class="text-center max-w-700 mx-auto mb-5">
+            <h2 id="featuresHeading" class="h3 fw-bold mb-2">Phương Pháp Học Tập Khoa Học &amp; Toàn Diện</h2>
+            <p class="text-secondary">
+              Kết hợp phương pháp chiết tự truyền thống với công nghệ học tập thích ứng hiện đại.
+            </p>
+          </div>
+
+          <div class="row g-4">
+            <!-- Pillar 1: Radicals -->
+            <div class="col-md-6 col-lg-3">
+              <div class="card-chinese h-100 d-flex flex-column">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                  <span class="cjk-character cjk-dense text-cinnabar" aria-hidden="true">部</span>
+                  <span class="badge-status badge-status-approved">Nền móng</span>
+                </div>
+                <h3 class="h5 fw-bold mb-2">214 Bộ Thủ Khang Hy</h3>
+                <p class="text-secondary small flex-grow-1 mb-3">
+                  Nắm vững kết cấu chữ Hán thông qua 214 bộ thủ kinh điển, phân nhóm 50 bộ thông dụng, giải nghĩa chiết tự sư phạm và phát âm chuẩn xác.
+                </p>
+                <a href="radicals.html" class="btn-chinese-outline btn-sm align-self-start">
+                  Tra cứu bộ thủ &rarr;
+                </a>
+              </div>
+            </div>
+
+            <!-- Pillar 2: Vocabulary -->
+            <div class="col-md-6 col-lg-3">
+              <div class="card-chinese h-100 d-flex flex-column">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                  <span class="cjk-character cjk-dense text-cinnabar" aria-hidden="true">词</span>
+                  <span class="badge-status badge-status-active">Từ điển HSK</span>
+                </div>
+                <h3 class="h5 fw-bold mb-2">Tra Cứu Từ Vựng</h3>
+                <p class="text-secondary small flex-grow-1 mb-3">
+                  Tra cứu 1.068 từ vựng HSK 1–3 với đầy đủ phiên âm Pinyin, nghĩa Hán-Việt, âm thanh MP3 thực tế và phân tích cấu phần chữ Hán.
+                </p>
+                <a href="vocabulary.html" class="btn-chinese-outline btn-sm align-self-start">
+                  Tra cứu từ vựng &rarr;
+                </a>
+              </div>
+            </div>
+
+            <!-- Pillar 3: Lessons -->
+            <div class="col-md-6 col-lg-3">
+              <div class="card-chinese h-100 d-flex flex-column">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                  <span class="cjk-character cjk-dense text-cinnabar" aria-hidden="true">课</span>
+                  <span class="badge-status badge-status-pending">Lộ trình bài bản</span>
+                </div>
+                <h3 class="h5 fw-bold mb-2">50 Bài Học HSK 3.0</h3>
+                <p class="text-secondary small flex-grow-1 mb-3">
+                  Lộ trình phân cấp từ HSK 1 đến HSK 3 (50 bài học, 20 từ/bài), tích hợp nghe phát âm và luyện viết trực quan trên từng bài học.
+                </p>
+                <a href="lessons.html" class="btn-chinese-outline btn-sm align-self-start">
+                  Khám phá bài học &rarr;
+                </a>
+              </div>
+            </div>
+
+            <!-- Pillar 4: Spaced Repetition SRS -->
+            <div class="col-md-6 col-lg-3">
+              <div class="card-chinese h-100 d-flex flex-column">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                  <span class="cjk-character cjk-dense text-cinnabar" aria-hidden="true">忆</span>
+                  <span class="badge-status badge-status-draft">Trí nhớ dài hạn</span>
+                </div>
+                <h3 class="h5 fw-bold mb-2">Ôn Tập SRS (SM-2)</h3>
+                <p class="text-secondary small flex-grow-1 mb-3">
+                  Tối ưu hóa ghi nhớ với 4 phòng luyện tập chuyên sâu: lật thẻ Flashcard, luyện viết HanziWriter, nghe và gõ phím ảo, đọc phát âm.
+                </p>
+                <a href="srs-review.html" class="btn-chinese-outline btn-sm align-self-start">
+                  Vào phòng ôn tập &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Global Toast Notification Container (WCAG 2.2 SC 4.1.3) -->
+  <div id="toastContainer" class="toast-container-custom" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Global Semantic Footer Landmark -->
+  <footer class="site-footer">
+    <div class="container-xl text-center">
+      <div class="fw-semibold text-dark mb-1">Hán Ngữ &amp; Bộ Thủ</div>
+      <p class="text-muted small mb-0">&copy; 2026 Hán Ngữ &amp; Bộ Thủ. Nền tảng học chữ Hán trực quan &amp; ôn tập thông minh SRS.</p>
+    </div>
+  </footer>
+
+  <!-- Verified Bootstrap 5.3.3 JS Bundle with Authenticated SRI -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Application Bootstrap Module -->
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

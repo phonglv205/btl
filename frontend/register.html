@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net; style-src-elem 'self' https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob: https:; connect-src 'self' https://cdn.jsdelivr.net http://localhost:8080 http://127.0.0.1:8080 https://*.up.railway.app https://*.onrender.com https://*.koyeb.app; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com">
+  <title>Đăng Ký Tài Khoản | Nền Tảng Học Bộ Thủ & Từ Vựng Tiếng Trung</title>
+  <meta name="description" content="Tạo tài khoản học viên mới để bắt đầu học 214 bộ thủ Khang Hy, theo dõi tiến trình bài học và ôn tập từ vựng ngắt quãng SRS.">
+
+  <!-- Verified Bootstrap 5.3.3 CSS via CDN with Authenticated Subresource Integrity (SRI) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Scholarly Brand Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>字</text></svg>">
+
+  <!-- Core Design Tokens & Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=20261029_03">
+
+  <!-- Runtime Environment Configuration (Task FE-REMEDIATION-03) -->
+  <script src="js/config.js"></script>
+</head>
+<body>
+
+  <!-- Accessible Skip Link (WCAG 2.2 SC 2.4.1) -->
+  <a href="#mainContent" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <!-- Global Header & Navigation Landmark -->
+  <header class="site-header">
+    <div class="container-xl">
+      <nav class="navbar navbar-expand-lg py-2" aria-label="Điều hướng chính của trang">
+        <!-- Brand identity -->
+        <a class="navbar-brand-custom" href="index.html">
+          <span class="brand-seal-mark" aria-hidden="true">字</span>
+          <span>Hán Ngữ &amp; Bộ Thủ</span>
+        </a>
+
+        <!-- Mobile Navigation Toggle -->
+        <button class="navbar-toggler border-0 p-2" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNavMenu" aria-controls="primaryNavMenu" aria-expanded="false" aria-label="Mở menu điều hướng">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation Links -->
+        <div class="collapse navbar-collapse" id="primaryNavMenu">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-1">
+            <li class="nav-item">
+              <a class="nav-link-custom" href="index.html">Trang chủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="radicals.html">Bộ thủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="vocabulary.html">Từ vựng</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="lessons.html">Bài học</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link-custom" href="srs-review.html">Ôn tập</a>
+            </li>
+          </ul>
+
+          <!-- User Session / Navigation Actions -->
+          <div id="navAuthContainer" class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+            <a href="login.html" class="btn-chinese-secondary py-2 px-3 text-decoration-none">
+              Đăng nhập
+            </a>
+            <a href="register.html" class="btn-chinese-primary py-2 px-3 text-decoration-none active" aria-current="page">
+              Đăng ký
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Landmark -->
+  <main id="mainContent" class="main-content-wrapper py-5">
+    <div class="container-xl">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-5">
+          <div class="card-chinese p-4 p-md-5">
+            <div class="text-center mb-3">
+              <span class="brand-seal-mark" aria-hidden="true" style="width: 48px; height: 48px; font-size: 1.75rem;">字</span>
+            </div>
+            
+            <h1 class="h3 fw-bold text-center mb-2" id="registerHeading">Đăng Ký Tài Khoản</h1>
+            <p class="text-secondary text-center small mb-4">Gia nhập cộng đồng học Hán ngữ và bộ thủ Khang Hy bài bản</p>
+
+            <!-- Global Alert Container -->
+            <div id="registerGlobalAlert" class="alert alert-danger d-none mb-3" role="alert" aria-live="assertive"></div>
+
+            <!-- Accessible Registration Form -->
+            <form id="registerForm" novalidate aria-labelledby="registerHeading">
+              <!-- Field: Full Name -->
+              <div class="mb-3">
+                <label for="regFullName" class="form-label fw-semibold">
+                  Họ và tên <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="regFullName" 
+                  name="fullName" 
+                  class="form-control" 
+                  autocomplete="name" 
+                  required 
+                  aria-required="true"
+                  maxlength="100"
+                  aria-describedby="regFullNameError"
+                  placeholder="Ví dụ: Nguyễn Văn A"
+                >
+                <div id="regFullNameError" class="invalid-feedback d-none" role="alert"></div>
+              </div>
+
+              <!-- Field: Email -->
+              <div class="mb-3">
+                <label for="regEmail" class="form-label fw-semibold">
+                  Email đăng ký <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <input 
+                  type="email" 
+                  id="regEmail" 
+                  name="emailOrPhone" 
+                  class="form-control" 
+                  autocomplete="email" 
+                  required 
+                  aria-required="true"
+                  maxlength="191"
+                  aria-describedby="regEmailHelp regEmailError"
+                  placeholder="vd: tenban@gmail.com"
+                >
+                <div id="regEmailHelp" class="form-text text-secondary small">Hệ thống sẽ gửi mã xác thực 6 chữ số tới Gmail/email thật của bạn.</div>
+                <div id="regEmailError" class="invalid-feedback d-none" role="alert"></div>
+              </div>
+
+              <!-- Field: Password -->
+              <div class="mb-4">
+                <label for="regPassword" class="form-label fw-semibold">
+                  Mật khẩu <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <div class="input-group">
+                  <input 
+                    type="password" 
+                    id="regPassword" 
+                    name="password" 
+                    class="form-control" 
+                    autocomplete="new-password" 
+                    required 
+                    aria-required="true"
+                    minlength="6"
+                    maxlength="100"
+                    aria-describedby="regPasswordError regPasswordHelp"
+                    placeholder="Tối thiểu 6 ký tự"
+                  >
+                  <button 
+                    class="btn btn-outline-secondary toggle-password-btn" 
+                    type="button" 
+                    id="toggleRegPasswordBtn"
+                    aria-label="Hiện mật khẩu"
+                    title="Hiện mật khẩu"
+                  >
+                    <svg class="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="eye-off-icon d-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                  </button>
+                </div>
+                <div id="regPasswordHelp" class="form-text text-secondary small">Độ dài mật khẩu từ 6 đến 100 ký tự.</div>
+                <div id="regPasswordError" class="invalid-feedback d-none" role="alert"></div>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" id="registerSubmitBtn" class="btn-chinese-primary w-100 py-2 d-flex align-items-center justify-content-center gap-2">
+                <span class="btn-text">Gửi mã xác thực &amp; Đăng ký</span>
+                <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+              </button>
+            </form>
+
+            <!-- Step 2: Verify Real Email OTP -->
+            <div id="registerOtpSection" class="d-none">
+              <div class="alert alert-info small py-2 px-3 mb-3">
+                Mã xác thực 6 chữ số đã được gửi tới <strong id="regTargetEmailDisplay" class="text-chinese-red"></strong>. Vui lòng kiểm tra hộp thư đến (hoặc mục Spam) để hoàn tất đăng ký.
+              </div>
+              <div id="registerOtpAlert" class="alert d-none small py-2 px-3 mb-3" role="alert"></div>
+              <form id="registerOtpForm" novalidate>
+                <div class="mb-3">
+                  <label for="regOtpInput" class="form-label fw-semibold">
+                    Mã xác thực email (6 chữ số) <span class="text-danger" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="regOtpInput"
+                    class="form-control font-monospace text-center fs-5"
+                    maxlength="6"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    placeholder="••••••"
+                    required
+                  >
+                  <div id="regOtpError" class="invalid-feedback d-none" role="alert"></div>
+                  <div class="d-flex justify-content-end mt-2">
+                    <button type="button" id="btnResendRegOtp" class="btn btn-link btn-sm py-1 px-2 text-decoration-none" style="color: var(--color-accent-primary); min-height: 32px;">
+                      Gửi lại mã
+                    </button>
+                  </div>
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="button" id="btnBackToRegStep1" class="btn btn-outline-secondary py-2 flex-grow-1">Quay lại</button>
+                  <button type="submit" id="btnConfirmRegOtp" class="btn-chinese-primary py-2 flex-grow-1 d-flex align-items-center justify-content-center gap-2">
+                    <span class="btn-text">Xác nhận &amp; Tạo tài khoản</span>
+                    <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Card Footer Switch Link -->
+            <div class="text-center mt-4 pt-3 border-top">
+              <span class="text-secondary small">Đã có tài khoản?</span>
+              <a href="login.html" class="fw-semibold text-decoration-none ms-1" style="color: var(--color-accent-primary);">Đăng nhập ngay</a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Toast Notification Container (WCAG 2.2 SC 4.1.3) -->
+  <div id="toastContainer" class="toast-container-custom" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Global Semantic Footer Landmark -->
+  <footer class="site-footer">
+    <div class="container-xl">
+      <div class="row align-items-center g-3">
+        <div class="col-md-6 text-center text-md-start">
+          <div class="fw-semibold text-dark mb-1">Hệ Thống Học Bộ Thủ &amp; Từ Vựng Tiếng Trung</div>
+          <div class="small">Xây dựng trên nền tảng HTML5 ngữ nghĩa, CSS Tokens và Vanilla JS chuẩn mực.</div>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <div class="small">Tuân thủ tiêu chuẩn tiếp cận W3C WCAG 2.2 Level AA &bull; Zero-Build Architecture</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Verified Bootstrap 5.3.3 JS Bundle with Authenticated SRI -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Authentication Page Controller -->
+  <script type="module" src="js/pages/auth-page.js?v=20261125_03"></script>
+
+</body>
+</html>
