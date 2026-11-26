@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net; style-src-elem 'self' https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob: https:; connect-src 'self' https://cdn.jsdelivr.net http://localhost:8080 http://127.0.0.1:8080 https://*.up.railway.app https://*.onrender.com https://*.koyeb.app; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com">
+  <title>Trung Tâm Ôn Tập Hán Ngữ | Hán Ngữ &amp; Bộ Thủ</title>
+  <meta name="description" content="Trung tâm ôn tập từ vựng và bộ thủ tiếng Trung với Flashcard lặp lại ngắt quãng SuperMemo-2 (SRS) và Luyện viết chữ Mễ tương tác.">
+
+  <!-- Verified Bootstrap 5.3.3 CSS via CDN with Authenticated Subresource Integrity (SRI) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Scholarly Brand Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>复</text></svg>">
+
+  <!-- Core Design Tokens & Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=20261213_02">
+
+  <!-- Runtime Environment Configuration (Task FE-REMEDIATION-03) -->
+  <script src="js/config.js"></script>
+</head>
+<body>
+
+  <!-- Accessible Skip Link (WCAG 2.2 SC 2.4.1) -->
+  <a href="#mainContent" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <!-- Global Header & Navigation Landmark -->
+  <header class="site-header">
+    <div class="container-xl">
+      <nav class="navbar navbar-expand-lg py-2" aria-label="Điều hướng chính của trang">
+        <!-- Brand identity -->
+        <a class="navbar-brand-custom" href="index.html">
+          <span class="brand-seal-mark" aria-hidden="true">字</span>
+          <span>Hán Ngữ &amp; Bộ Thủ</span>
+        </a>
+
+        <!-- Mobile Navigation Toggle -->
+        <button class="navbar-toggler border-0 p-2" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNavMenu" aria-controls="primaryNavMenu" aria-expanded="false" aria-label="Mở menu điều hướng">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation Links -->
+        <div class="collapse navbar-collapse" id="primaryNavMenu">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-1">
+            <li class="nav-item">
+              <a class="nav-link-custom" href="index.html">Trang chủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="radicals.html">Bộ thủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="vocabulary.html">Từ vựng</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-custom" href="lessons.html">Bài học</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link-custom active" href="srs-review.html" aria-current="page">Ôn tập</a>
+            </li>
+          </ul>
+
+          <!-- User Session / Navigation Actions (Authoritatively rendered by nav.js) -->
+          <div id="navAuthContainer" class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+            <a href="login.html" class="btn-chinese-secondary py-2 px-3 text-decoration-none">
+              Đăng nhập
+            </a>
+            <a href="register.html" class="btn-chinese-primary py-2 px-3 text-decoration-none">
+              Đăng ký
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Landmark -->
+  <main id="mainContent" class="main-content-wrapper py-4 py-md-5">
+    <div class="container-xl">
+      
+      <!-- Session Room Header (Wireframe 1) -->
+      <div id="srsHeaderContent" class="mb-4">
+        <!-- Catalog Header -->
+        <div class="mb-3">
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <span class="brand-seal-mark" aria-hidden="true" style="width: 28px; height: 28px; font-size: 0.95rem;">复</span>
+            <span class="text-secondary small fw-semibold text-uppercase" style="letter-spacing: 0.05em;">TRUNG TÂM ÔN LUYỆN SRS</span>
+          </div>
+          <h1 class="h2 fw-bold text-dark mb-2" id="srsPageHeading">
+            Trung Tâm Ôn Tập Hán Ngữ
+          </h1>
+          <p class="text-secondary mb-0" id="srsPageSubheading" style="max-width: 50rem;">
+            Luyện tập ghi nhớ bộ thủ và từ vựng HSK theo phương pháp lặp lại ngắt quãng (SRS).
+          </p>
+        </div>
+
+        <!-- Segmented Control 4 Kỹ Năng (Radicals/Vocab page style: centered, prominent segmented tabs) -->
+        <div class="d-flex justify-content-center mb-4">
+          <div class="srs-segmented-skills srs-skill-tab-toolbar" role="tablist" aria-label="Chọn kỹ năng ôn tập">
+            <button type="button" id="srsSkillTabReading" class="srs-segment-btn active" role="tab" aria-selected="true" data-mode="flashcard" data-skill="FLASHCARD">
+              🎴 Flashcard
+            </button>
+            <button type="button" id="srsSkillTabWriting" class="srs-segment-btn" role="tab" aria-selected="false" data-mode="writing" data-skill="WRITING">
+              ✍️ Luyện viết
+            </button>
+            <button type="button" id="srsSkillTabListening" class="srs-segment-btn" role="tab" aria-selected="false" data-mode="listening" data-skill="LISTENING">
+              🎧 Luyện nghe
+            </button>
+            <button type="button" id="srsSkillTabRecognizing" class="srs-segment-btn" role="tab" aria-selected="false" data-mode="reading" data-skill="READING">
+              📖 Luyện đọc
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- State 0: Catalog Selection Section (Wireframe 1: Content Group & Chapter Browser) -->
+      <section id="srsCatalogSelection" class="py-2" aria-label="Danh mục nội dung ôn tập">
+        <!-- KỆ 5 GIÁO TRÌNH -->
+        <div class="mb-3">
+          <div id="srsCurriculaShelf" class="srs-curricula-shelf" role="tablist" aria-label="Kệ 5 giáo trình ôn tập">
+            <!-- 1. 50 Bộ Thủ Thông Dụng -->
+            <button type="button" class="srs-deck-card group-tab active" id="groupTabRadicals50" data-group="radicals50" role="tab" aria-selected="true">
+              <div class="d-flex justify-content-between align-items-center w-100 mb-1 min-w-0">
+                <span class="srs-deck-title flex-grow-1 text-truncate" title="50 Bộ Thủ Thông Dụng">50 Bộ Thủ Thông Dụng</span>
+                <span class="badge bg-danger text-white srs-deck-due-badge flex-shrink-0 ms-1 d-none" id="deckDueBadge_radicals50">⚡0</span>
+              </div>
+              <div class="srs-deck-meta" id="deckMeta_radicals50">5 Chặng • Đã học 0/50</div>
+              <div class="srs-deck-progress mini-progress" id="deckProgress_radicals50" aria-hidden="true">
+                <div class="srs-deck-progress-bar" id="deckProgressBar_radicals50" style="width: 0%;"></div>
+              </div>
+            </button>
+
+            <!-- 2. 214 Bộ Thủ Đầy Đủ -->
+            <button type="button" class="srs-deck-card group-tab" id="groupTabRadicals214" data-group="radicals214" role="tab" aria-selected="false">
+              <div class="d-flex justify-content-between align-items-center w-100 mb-1 min-w-0">
+                <span class="srs-deck-title flex-grow-1 text-truncate" title="214 Bộ Thủ Đầy Đủ">214 Bộ Thủ Đầy Đủ</span>
+                <span class="badge bg-danger text-white srs-deck-due-badge flex-shrink-0 ms-1 d-none" id="deckDueBadge_radicals214">⚡0</span>
+              </div>
+              <div class="srs-deck-meta" id="deckMeta_radicals214">11 Chặng • Đã học 0/214</div>
+              <div class="srs-deck-progress mini-progress" id="deckProgress_radicals214" aria-hidden="true">
+                <div class="srs-deck-progress-bar" id="deckProgressBar_radicals214" style="width: 0%;"></div>
+              </div>
+            </button>
+
+            <!-- 3. Từ Vựng HSK 1 -->
+            <button type="button" class="srs-deck-card group-tab" id="groupTabHsk1" data-group="hsk1" role="tab" aria-selected="false">
+              <div class="d-flex justify-content-between align-items-center w-100 mb-1 min-w-0">
+                <span class="srs-deck-title flex-grow-1 text-truncate" title="Từ Vựng HSK 1">Từ Vựng HSK 1</span>
+                <span class="badge bg-danger text-white srs-deck-due-badge flex-shrink-0 ms-1 d-none" id="deckDueBadge_hsk1">⚡0</span>
+              </div>
+              <div class="srs-deck-meta" id="deckMeta_hsk1">15 Bài • Đã học 0/300</div>
+              <div class="srs-deck-progress mini-progress" id="deckProgress_hsk1" aria-hidden="true">
+                <div class="srs-deck-progress-bar" id="deckProgressBar_hsk1" style="width: 0%;"></div>
+              </div>
+            </button>
+
+            <!-- 4. Từ Vựng HSK 2 -->
+            <button type="button" class="srs-deck-card group-tab" id="groupTabHsk2" data-group="hsk2" role="tab" aria-selected="false">
+              <div class="d-flex justify-content-between align-items-center w-100 mb-1 min-w-0">
+                <span class="srs-deck-title flex-grow-1 text-truncate" title="Từ Vựng HSK 2">Từ Vựng HSK 2</span>
+                <span class="badge bg-danger text-white srs-deck-due-badge flex-shrink-0 ms-1 d-none" id="deckDueBadge_hsk2">⚡0</span>
+              </div>
+              <div class="srs-deck-meta" id="deckMeta_hsk2">10 Bài • Đã học 0/200</div>
+              <div class="srs-deck-progress mini-progress" id="deckProgress_hsk2" aria-hidden="true">
+                <div class="srs-deck-progress-bar" id="deckProgressBar_hsk2" style="width: 0%;"></div>
+              </div>
+            </button>
+
+            <!-- 5. Từ Vựng HSK 3 -->
+            <button type="button" class="srs-deck-card group-tab" id="groupTabHsk3" data-group="hsk3" role="tab" aria-selected="false">
+              <div class="d-flex justify-content-between align-items-center w-100 mb-1 min-w-0">
+                <span class="srs-deck-title flex-grow-1 text-truncate" title="Từ Vựng HSK 3">Từ Vựng HSK 3</span>
+                <span class="badge bg-danger text-white srs-deck-due-badge flex-shrink-0 ms-1 d-none" id="deckDueBadge_hsk3">⚡0</span>
+              </div>
+              <div class="srs-deck-meta" id="deckMeta_hsk3">25 Bài • Đã học 0/500</div>
+              <div class="srs-deck-progress mini-progress" id="deckProgress_hsk3" aria-hidden="true">
+                <div class="srs-deck-progress-bar" id="deckProgressBar_hsk3" style="width: 0%;"></div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+
+        <!-- Visually-hidden catalog headers to preserve accessibility and controller bindings -->
+        <div class="visually-hidden">
+          <h2 id="catalogGroupTitle">50 Bộ Thủ Thông Dụng</h2>
+          <p id="catalogGroupSubtitle">5 chặng học được sắp xếp theo độ phổ biến tăng dần.</p>
+          <button type="button" id="btnGroupContinue" class="d-none"></button>
+          <button type="button" id="btnGroupReview" class="d-none"></button>
+        </div>
+
+        <!-- Dynamic 3-Column Catalog Grid (Populated by JS: Chapter/Lesson cards) -->
+        <div id="catalogContentContainer" class="catalog-items-container">
+          <!-- Dynamically populated by JS: Radicals chapters or HSK Topic cards -->
+        </div>
+      </section>
+
+      <!-- State 1: Loading State -->
+      <section id="srsLoadingState" class="state-container py-5 text-center d-none" role="status" aria-live="polite">
+        <div class="state-spinner" aria-hidden="true"></div>
+        <p class="state-loading-text mt-3 text-secondary">Đang nạp dữ liệu thẻ ôn tập SRS...</p>
+      </section>
+
+      <!-- State 2: Unauthenticated State -->
+      <section id="srsAuthState" class="d-none text-center py-5">
+        <div class="p-4 p-md-5 rounded-3 border bg-surface mx-auto" style="max-width: 500px;">
+          <div class="display-5 mb-3" aria-hidden="true">🔒</div>
+          <h2 class="h4 fw-bold text-dark mb-2">Yêu cầu đăng nhập</h2>
+          <p class="text-secondary mb-4">
+            Tính năng ôn tập lặp lại ngắt quãng SRS lưu trữ tiến trình học tập cá nhân. Vui lòng đăng nhập để bắt đầu phiên học của bạn.
+          </p>
+          <a href="login.html?redirect=srs-review.html" id="btnSrsLoginRedirect" class="btn-chinese-primary py-2 px-4 text-decoration-none">
+            Đăng nhập ngay
+          </a>
+        </div>
+      </section>
+
+      <!-- State 3: Empty State (No Due/New Cards) -->
+      <section id="srsEmptyState" class="d-none text-center py-5">
+        <div class="p-4 p-md-5 rounded-3 border bg-surface mx-auto" style="max-width: 540px;">
+          <div class="srs-completion-glyph mb-2" aria-hidden="true">完</div>
+          <h2 class="h4 fw-bold text-dark mb-2" id="srsEmptyTitle">Không có thẻ đến hạn hôm nay!</h2>
+          <p id="srsEmptyDescription" class="text-secondary mb-4">
+            Bạn đã hoàn thành toàn bộ các thẻ ôn tập cần thiết. Hãy học thêm bài mới hoặc quay lại vào ngày mai để tiếp tục củng cố kiến thức!
+          </p>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="#" id="btnEmptyPracticeNow" class="btn-chinese-primary py-2 px-3 text-decoration-none d-none">
+              Luyện lại bài tự do ngay &rarr;
+            </a>
+            <a href="srs-dashboard.html" id="btnEmptyDashboard" class="btn-chinese-primary py-2 px-3 text-decoration-none">
+              📊 Tiến độ học tập &rarr;
+            </a>
+            <a href="lessons.html" class="btn-chinese-secondary py-2 px-3 text-decoration-none">
+              Khám phá bài học mới
+            </a>
+            <a href="vocabulary.html" class="btn-chinese-secondary py-2 px-3 text-decoration-none">
+              Tra cứu từ điển từ vựng
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- State 4: Error State -->
+      <section id="srsErrorState" class="d-none text-center py-5" role="alert">
+        <div class="p-4 rounded-3 border border-danger-subtle bg-danger-subtle mx-auto" style="max-width: 500px;">
+          <div class="h3 text-danger mb-2" aria-hidden="true">⚠️</div>
+          <h2 class="h5 fw-bold text-danger mb-2">Không thể tải phiên ôn tập</h2>
+          <p id="srsErrorMessage" class="text-secondary small mb-3">Đã xảy ra lỗi khi nạp thẻ ôn tập từ máy chủ.</p>
+          <button type="button" id="btnSrsRetry" class="btn btn-outline-danger btn-sm px-3">
+            Thử lại
+          </button>
+        </div>
+      </section>
+
+      <!-- State 5: Active Flashcard & Writing Session Room -->
+      <section id="srsActiveSession" class="d-none srs-review-wrapper" aria-label="Khu vực ôn tập thẻ ghi nhớ">
+        
+        <!-- Session Top Bar (Wireframe 2: Controls, Title, Counter, Quick switcher, Timer, Progress) -->
+        <div class="srs-study-topbar mb-3">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+            <button type="button" id="btnBackToSelection" class="btn btn-sm btn-outline-secondary py-1 px-3 fw-semibold">
+              ← Quay lại
+            </button>
+            <div class="d-flex align-items-center gap-2">
+              <span id="srsSessionTitleText" class="fw-bold text-dark">Chặng 01</span>
+              <span id="srsSessionModeBadge" class="badge bg-secondary-subtle text-secondary border d-none">Thẻ đến hạn</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span id="reactionTimerBadge" class="srs-timer-badge d-none" title="Thời gian phản xạ của thẻ hiện tại">⏱️ 0s</span>
+              <span id="srsProgressText" class="fw-semibold text-dark small">Thẻ 1 / 1</span>
+            </div>
+          </div>
+
+          <!-- Progress Bar Fill -->
+          <div class="srs-progress-bar-container mt-2" role="progressbar" id="srsProgressBarContainer" aria-valuenow="1" aria-valuemin="1" aria-valuemax="1" aria-label="Tiến độ buổi học">
+            <div id="srsProgressBarFill" class="srs-progress-bar-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <!-- Flashcard Container (For Flashcard Mode - Wireframe 2) -->
+        <div id="srsFlashcardContainer">
+          <!-- 3D Interactive Flashcard -->
+          <div class="flashcard-scene">
+            <div id="flashcard" class="flashcard" tabindex="0" role="button" aria-label="Thẻ ghi nhớ SRS. Nhấn Phím cách hoặc Enter để lật thẻ." aria-expanded="false">
+              
+              <!-- Front Face (Wireframe 2) -->
+              <div id="cardFront" class="flashcard-face flashcard-face-front" aria-hidden="false">
+                <div class="d-flex justify-content-between align-items-center w-100">
+                  <span id="cardTypeBadgeFront" class="badge bg-light text-secondary border d-none">Bộ thủ #1</span>
+                  <span id="cardSkillBadgeFront" class="badge bg-secondary-subtle text-secondary border d-none">📖 Đọc / Nhận diện</span>
+                  <span id="cardDueBadgeFront" class="badge bg-warning-subtle text-danger border border-warning d-none ms-auto">⚡ Cần ôn tập</span>
+                  <span id="cardStatusBadgeFront" class="badge bg-primary-subtle text-primary border border-primary-subtle d-none">Mới</span>
+                </div>
+                
+                <!-- Front Content Face Area (Reading / Listening) -->
+                <div id="cardFrontListeningArea" class="my-auto py-2 text-center w-100">
+                  <div class="d-flex align-items-center justify-content-center gap-3">
+                    <div id="cardFrontHanzi" class="flashcard-hanzi my-auto" lang="zh-CN">学</div>
+                    <button 
+                      type="button" 
+                      id="btnAudioPronounceFront" 
+                      class="vocab-speech-btn" 
+                      aria-label="Phát âm từ vựng" 
+                      title="Phát âm (Web Speech API)"
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <div id="cardFrontPinyin" class="flashcard-pinyin mb-2 d-none">xué</div>
+                  <span id="listeningFrontPromptText" class="small text-secondary d-none">Bấm loa để nghe phát âm</span>
+                </div>
+
+                <!-- Writing Mode Face Area (preserved for legacy test selectors) -->
+                <div id="cardFrontWritingArea" class="my-auto py-2 text-center w-100 d-none">
+                  <div class="mb-2">
+                    <span id="writingFrontMeaning" class="fs-5 fw-bold text-dark"></span>
+                    <span id="writingFrontHanViet" class="badge bg-secondary-subtle text-secondary ms-2"></span>
+                  </div>
+                  <div id="cardFrontWritingMount" class="d-flex justify-content-center my-2" style="touch-action: none;"></div>
+                  <span id="writingFrontPromptText" class="small text-muted">Viết chữ vào ô trên hoặc chọn mức đánh giá</span>
+                </div>
+
+                <div class="flashcard-reveal-hint mt-auto d-none">
+                  <span>Nhấn <kbd class="bg-white text-dark border px-1 rounded">Space</kbd> để lật thẻ &bull; Đánh giá trực tiếp <strong>[1]..[4]</strong></span>
+                </div>
+              </div>
+
+              <!-- Back Face (Answer) -->
+              <div id="cardBack" class="flashcard-face flashcard-face-back" aria-hidden="true">
+                <div class="d-flex justify-content-between align-items-center w-100">
+                  <span id="cardTypeBadgeBack" class="badge bg-light text-secondary border d-none">Từ vựng</span>
+                  <div class="d-flex align-items-center gap-2 ms-auto">
+                    <span id="cardBackStrokeCount" class="badge bg-light text-secondary border d-none">Số nét: <span id="radicalStrokeCountVal"></span></span>
+                    <button type="button" id="btnCardNote" class="btn btn-sm btn-outline-secondary py-1 px-2 d-none" aria-label="Xem và tạo ghi chú cá nhân cho từ vựng này">
+                      <span aria-hidden="true">📝</span> Ghi chú
+                    </button>
+                  </div>
+                </div>
+
+                <div class="my-auto py-1 w-100">
+                  <div id="cardBackHanzi" class="flashcard-hanzi" lang="zh-CN" style="font-size: clamp(2.2rem, 6vw, 3.2rem); margin-bottom: 0.2rem;">学</div>
+                  <div class="d-flex align-items-center justify-content-center gap-2 mb-1">
+                    <div id="cardBackPinyin" class="flashcard-pinyin mb-0" style="font-size: 1.15rem;">xué</div>
+                    <button 
+                      type="button" 
+                      id="btnAudioPronounceBack" 
+                      class="vocab-speech-btn" 
+                      aria-label="Phát âm từ vựng" 
+                      title="Phát âm (Web Speech API)"
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                      </svg>
+                    </button>
+                    <button 
+                      type="button" 
+                      id="btnCardBackWriting" 
+                      class="btn btn-sm btn-outline-secondary py-0 px-2 d-inline-flex align-items-center gap-1 font-monospace" 
+                      style="font-size: 0.75rem; height: 28px;" 
+                      aria-label="Xem hoạt ảnh cách viết thứ tự nét" 
+                      title="Xem hoạt ảnh cách viết nét chữ Hán"
+                    >
+                      <span aria-hidden="true">✍️</span>
+                      <span>Cách viết</span>
+                    </button>
+                  </div>
+                  <div class="mb-2">
+                    <span id="cardBackMeaningHv" class="badge bg-secondary-subtle text-secondary me-2">Học</span>
+                    <span id="cardBackMeaningVi" class="flashcard-meaning-vi">Học tập, nghiên cứu</span>
+                  </div>
+
+                  <!-- Interactive Stroke Writing Demonstration Box on Card Back -->
+                  <div id="cardBackWritingSection" class="card-back-writing-section d-none mb-2" aria-label="Khung diễn giải cách viết nét chữ">
+                    <div class="d-flex align-items-center justify-content-between p-1 px-2 border-bottom bg-light rounded-top small text-secondary">
+                      <span class="fw-semibold small">✍️ Hoạt ảnh cách viết (Thứ tự nét)</span>
+                      <div class="d-flex align-items-center gap-1">
+                        <button type="button" id="btnCardBackWritingReplay" class="btn btn-sm btn-link p-0 text-decoration-none text-primary small" title="Phát lại hoạt ảnh nét viết">
+                          🔄 Phát lại
+                        </button>
+                        <span class="text-muted mx-1">|</span>
+                        <button type="button" id="btnCardBackWritingClose" class="btn btn-sm btn-link p-0 text-decoration-none text-secondary small" title="Thu gọn khung cách viết">
+                          ✕ Đóng
+                        </button>
+                      </div>
+                    </div>
+                    <div id="cardBackWritingCanvasContainer" class="p-2 d-flex justify-content-center align-items-center flex-wrap gap-2 bg-surface rounded-bottom border border-top-0"></div>
+                  </div>
+
+                  <!-- Constituent Radicals Row (shown only for VOCABULARY on card back) -->
+                  <div id="cardBackRadicalsRow" class="flashcard-radicals-row small mb-2 d-none" aria-label="Bộ thủ cấu thành">
+                    <span class="flashcard-radicals-label text-secondary fw-semibold">Bộ thủ cấu thành: </span>
+                    <span id="cardBackRadicalsContent" class="flashcard-radicals-content text-dark"></span>
+                  </div>
+
+                  <!-- Example Sentence Box (shown for vocabulary with example) -->
+                  <div id="cardBackExampleBox" class="flashcard-example-box d-none">
+                    <div class="text-secondary small fw-semibold mb-1">Ví dụ ngữ cảnh:</div>
+                    <div id="cardBackExampleSentence" class="fw-medium text-dark mb-1" lang="zh-CN"></div>
+                    <div id="cardBackExampleTranslation" class="text-secondary small"></div>
+                    <div id="cardBackNoteDivider" class="card-note-divider d-none"></div>
+                  </div>
+
+                  <!-- Standalone Note Box (shown for Radicals or items without example) -->
+                  <div id="cardBackNoteStandalone" class="flashcard-example-box d-none mt-2"></div>
+
+                  <!-- Compact Single Inline Note Container (dynamically mounted into Example Box or Standalone Box) -->
+                  <div id="cardInlineNoteContainer" class="card-inline-note-container" title="Bấm để chỉnh sửa ghi chú">
+                    <!-- Display Mode -->
+                    <div id="cardInlineNoteDisplay" class="card-inline-note-display" tabindex="0" role="button" aria-label="Ghi chú cá nhân. Bấm để chỉnh sửa.">
+                      <span id="cardInlineNoteText" class="card-inline-note-text is-empty">📝 Thêm mẹo nhớ hoặc ghi chú... (Bấm vào để nhập)</span>
+                      <div class="d-flex align-items-center gap-1 ms-2 flex-shrink-0">
+                        <span id="cardInlineNoteStatus" class="card-inline-note-status badge bg-success-subtle text-success border border-success-subtle d-none" aria-live="polite">✓ Đã lưu</span>
+                        <span class="card-inline-note-edit-icon text-muted" aria-hidden="true">✏️</span>
+                      </div>
+                    </div>
+
+                    <!-- Edit Mode -->
+                    <div id="cardInlineNoteEditWrapper" class="card-inline-note-edit-wrapper d-none">
+                      <div class="position-relative w-100">
+                        <input 
+                          type="text" 
+                          id="cardInlineNoteInput" 
+                          class="form-control form-control-sm card-inline-note-input" 
+                          maxlength="500" 
+                          placeholder="Nhập mẹo nhớ hoặc ghi chú (tối đa 500 ký tự)..."
+                          aria-label="Chỉnh sửa ghi chú cá nhân"
+                          autocomplete="off"
+                        />
+                        <div class="position-absolute end-0 top-50 translate-middle-y d-flex align-items-center gap-2 me-1 pe-1">
+                          <span id="cardInlineNoteCharCount" class="card-inline-note-char-count">0/500</span>
+                          <button 
+                            type="button" 
+                            id="btnSaveInlineNote" 
+                            class="card-inline-note-save-btn" 
+                            aria-label="Lưu ghi chú" 
+                            title="Lưu ghi chú"
+                          >
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Rating Controls Toolbar -->
+          <section id="srsRatingSection" class="mt-3 text-center" aria-label="Đánh giá kết quả ghi nhớ">
+            <div id="ratingControlsBar" class="srs-rating-bar">
+              <button type="button" id="btnRatingAgain" class="btn-rating btn-rating-again" data-rating="1" aria-label="1. Học lại (Again) - Quên hoàn toàn">
+                <span>Học lại</span>
+                <span class="btn-rating-shortcut">[1]</span>
+              </button>
+              <button type="button" id="btnRatingHard" class="btn-rating btn-rating-hard" data-rating="2" aria-label="2. Khó (Hard) - Nhớ khó khăn">
+                <span>Khó</span>
+                <span class="btn-rating-shortcut">[2]</span>
+              </button>
+              <button type="button" id="btnRatingGood" class="btn-rating btn-rating-good" data-rating="3" aria-label="3. Tốt (Good) - Nhớ sau suy nghĩ">
+                <span>Tốt</span>
+                <span class="btn-rating-shortcut">[3]</span>
+              </button>
+              <button type="button" id="btnRatingEasy" class="btn-rating btn-rating-easy" data-rating="4" aria-label="4. Dễ (Easy) - Nhớ tức thì">
+                <span>Dễ</span>
+                <span class="btn-rating-shortcut">[4]</span>
+              </button>
+            </div>
+
+            <!-- Dynamic Status / Submission Feedback -->
+            <div id="ratingFeedback" class="mt-2 text-secondary small" role="status" aria-live="polite"></div>
+
+            <!-- Keyboard helper legend -->
+            <div class="text-secondary small mt-2 opacity-75">
+              <span>Phím tắt: [Space] Lật thẻ &bull; [1] Học lại &bull; [2] Khó &bull; [3] Tốt &bull; [4] Dễ</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Dedicated Writing Session Room: Unified Single Large Card Layout -->
+        <div id="srsWritingRoom" class="d-none text-center">
+          <!-- Hidden compatibility badge -->
+          <span id="writingRoomBadge" class="badge bg-secondary-subtle text-secondary border d-none">Từ vựng</span>
+
+          <!-- Unified Single Large Writing Card -->
+          <div class="srs-writing-card">
+            <!-- 1. Word Header Info: Pinyin + Audio Pronounce Speaker (shown upon complete) -->
+            <div class="w-100 mb-2">
+              <div class="d-flex align-items-center justify-content-center gap-2 mb-1">
+                <div id="writingPromptPinyin" class="flashcard-pinyin mb-0"></div>
+                <button 
+                  type="button" 
+                  id="btnWritingAudio" 
+                  class="vocab-speech-btn d-none" 
+                  aria-label="Phát âm từ vựng" 
+                  title="Phát âm (Web Speech API)"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                </button>
+              </div>
+              <div>
+                <span id="writingPromptHanViet" class="badge bg-secondary-subtle text-secondary me-2"></span>
+                <span id="writingPromptMeaning" class="fw-medium text-secondary"></span>
+              </div>
+              <div id="writingPromptStrokeCount" class="small text-muted d-none mt-1"></div>
+            </div>
+
+            <!-- Warning Box if missing stroke data -->
+            <div id="writingMissingWarning" class="alert alert-warning py-2 px-3 small mx-auto d-none w-100 mb-2" role="status"></div>
+
+            <!-- 2. Rice Grid Calligraphy Mount Area (1 box for radical/1 char, 2 boxes side-by-side for 2 chars) -->
+            <div id="srsWritingCanvasContainer" class="d-flex justify-content-center align-items-center gap-3 my-2 flex-wrap" style="touch-action: none;"></div>
+
+            <!-- Small green completion notice immediately below rice grid box -->
+            <div id="writingCompletionNotice" class="writing-completion-notice fw-semibold small d-none mt-1 mb-2" aria-live="polite">
+              ✓ Hoàn thành!
+            </div>
+
+            <!-- 3. Secondary Tools Row: [Phát lại nét], [Xem gợi ý], [Viết lại] (in neutral gray tone) -->
+            <div id="writingToolsRow" class="d-flex justify-content-center align-items-center gap-2 mt-2 flex-wrap">
+              <button type="button" id="btnWritingReplay" class="btn-writing-tool">
+                🔄 Phát lại nét
+              </button>
+              <button type="button" id="btnWritingOutline" class="btn-writing-tool">
+                👁️ Xem gợi ý
+              </button>
+              <button type="button" id="btnWritingClear" class="btn-writing-tool">
+                ✏️ Viết lại
+              </button>
+            </div>
+          </div>
+
+          <!-- Next Action Button (Outside card, fixed height container to prevent layout jerk) -->
+          <div id="writingNextContainer" class="writing-next-container mt-3">
+            <button type="button" id="btnWritingNext" class="btn btn-chinese-primary py-2 px-5 fw-bold shadow-sm fs-6 writing-next-hidden">
+              Sang từ tiếp theo &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Dedicated Listening Session Room: Unified Single Large Card Layout (Matching Writing Room) -->
+        <div id="srsListeningRoom" class="d-none text-center">
+          <!-- Hidden compatibility badge -->
+          <span id="listeningRoomBadge" class="badge bg-secondary-subtle text-secondary border d-none">Từ vựng</span>
+
+          <!-- Unified Single Large Listening Card -->
+          <div class="srs-writing-card srs-listening-card">
+            <!-- 1. Speaker Pronunciation Trigger (Reusing standardized .vocab-speech-btn) -->
+            <div class="d-flex flex-column align-items-center justify-content-center mb-3">
+              <button 
+                type="button" 
+                id="btnListeningPlayAudio" 
+                class="vocab-speech-btn srs-listening-speech-btn" 
+                aria-label="Phát âm từ đang học"
+                title="Bấm để nghe phát âm (Web Speech API)"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+              </button>
+              <span id="listeningSpeakerHint" class="small text-secondary mt-1">Bấm loa để nghe phát âm</span>
+            </div>
+
+            <!-- Hint Section (Xem gợi ý) -->
+            <div id="listeningAnswerRevealArea" class="listening-reveal-area mb-3 text-center">
+              <button type="button" id="btnListeningToggleHint" class="btn btn-sm btn-link text-decoration-none text-muted py-0 small">
+                👁️ Xem gợi ý
+              </button>
+              <div id="listeningHintBox" class="d-none mt-2 p-2 bg-light rounded border mx-auto" style="max-width: 340px;">
+                <div id="listeningPromptMeaning" class="fw-medium text-secondary small"></div>
+                <div class="mt-1">
+                  <span id="listeningPromptHanViet" class="badge bg-secondary-subtle text-secondary me-2"></span>
+                  <span id="listeningPromptPinyin" class="text-secondary small font-monospace"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Chinese Character Input Field with Explicit Label -->
+            <div class="listening-input-wrapper w-100 mb-2">
+              <label for="listeningAnswerInput" class="form-label small fw-semibold text-secondary mb-1">Đáp án chữ Hán</label>
+              <input 
+                type="text" 
+                id="listeningAnswerInput" 
+                class="form-control text-center listening-answer-input font-hanzi mx-auto" 
+                placeholder="Nhập chữ Hán bạn nghe được..." 
+                aria-label="Đáp án chữ Hán"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                inputmode="text"
+                lang="zh-Hans"
+              />
+              <!-- Feedback Notices positioned directly below input -->
+              <div id="listeningCompletionNotice" class="writing-completion-notice fw-semibold small d-none mt-2 mb-1" aria-live="polite">
+                ✓ Hoàn thành!
+              </div>
+              <div id="listeningErrorNotice" class="listening-error-notice fw-semibold small d-none mt-2 mb-1" aria-live="polite">
+                Chưa chính xác, hãy nghe lại và thử lần nữa.
+              </div>
+            </div>
+
+            <!-- 4. Virtual Pinyin Keyboard & Candidates Mount Point -->
+            <div id="listeningImeContainer" class="listening-ime-container w-100"></div>
+
+            <!-- 5. Check Action Button -->
+            <div id="listeningCheckContainer" class="mt-2">
+              <button type="button" id="btnListeningCheck" class="btn btn-chinese-primary py-2 px-5 fw-bold shadow-sm fs-6">
+                Kiểm tra
+              </button>
+            </div>
+          </div>
+
+          <!-- 6. Next Action Button (Outside card, fixed height container to prevent layout jerk, matching writing) -->
+          <div id="listeningNextContainer" class="writing-next-container mt-3">
+            <button type="button" id="btnListeningNext" class="btn btn-chinese-primary py-2 px-5 fw-bold shadow-sm fs-6 writing-next-hidden" aria-hidden="true" tabindex="-1">
+              Sang từ tiếp theo &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Dedicated Reading Session Room: Unified Single Large Card Layout (Matching Writing & Listening) -->
+        <div id="srsReadingRoom" class="d-none text-center">
+          <!-- Hidden compatibility badge -->
+          <span id="readingRoomBadge" class="badge bg-secondary-subtle text-secondary border d-none">Từ vựng</span>
+
+          <!-- Unified Single Large Reading Card -->
+          <div class="srs-writing-card srs-reading-card">
+
+            <!-- Header: Badge & Target Hanzi -->
+            <div class="w-100 mb-2">
+              <div class="d-flex justify-content-between align-items-center w-100 mb-2">
+                <span id="readingCardTypeBadge" class="badge bg-light text-secondary border">Từ vựng</span>
+                <span class="badge bg-danger-subtle text-danger border">📖 Luyện đọc</span>
+              </div>
+
+              <!-- Main Target Hanzi -->
+              <div class="d-flex align-items-center justify-content-center gap-3 my-2">
+                <div id="readingPromptHanzi" class="flashcard-hanzi font-hanzi my-0" lang="zh-CN" style="font-size: clamp(2.8rem, 8vw, 4rem);"></div>
+                <button 
+                  type="button" 
+                  id="btnReadingSampleAudio" 
+                  class="vocab-speech-btn" 
+                  aria-label="Phát âm mẫu chuẩn" 
+                  title="Nghe phát âm chuẩn (Web Speech API)"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Pinyin and Meaning (Initially hidden, revealed on click or post-assessment) -->
+              <div id="readingAnswerRevealArea" class="reading-reveal-area mb-2">
+                <button type="button" id="btnReadingTogglePinyin" class="btn btn-sm btn-link text-decoration-none text-muted py-0 small">
+                  👁️ Xem trước phiên âm &amp; nghĩa
+                </button>
+                <div id="readingPinyinMeaningBox" class="d-none mt-1">
+                  <div id="readingPromptPinyin" class="flashcard-pinyin mb-0" style="font-size: 1.25rem;"></div>
+                  <div>
+                    <span id="readingPromptHanViet" class="badge bg-secondary-subtle text-secondary me-2"></span>
+                    <span id="readingPromptMeaning" class="fw-medium text-secondary small"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- State A: Sẵn sàng (Ready) -->
+            <div id="readingStateReady" class="reading-state-box w-100 py-3">
+              <button type="button" id="btnReadingStartRecord" class="btn btn-chinese-primary reading-record-btn py-3 px-4 fw-bold shadow rounded-pill d-inline-flex align-items-center gap-2">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="23"></line>
+                  <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+                <span>Bắt đầu đọc</span>
+              </button>
+              <div class="text-secondary small mt-2">Nhấn nút micro và đọc rõ ràng theo chữ Hán trên</div>
+            </div>
+
+            <!-- State B: Đang ghi âm (Recording) -->
+            <div id="readingStateRecording" class="reading-state-box w-100 py-3 d-none">
+              <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
+                <span class="reading-record-pulse" aria-hidden="true"></span>
+                <span class="fw-bold text-danger">Đang ghi âm...</span>
+                <span id="readingRecordDuration" class="badge bg-danger text-white rounded-pill px-3 py-1">00:00</span>
+              </div>
+              <div class="mx-auto mb-3">
+                <div class="progress reading-mic-meter mx-auto" role="progressbar" aria-label="Mức tín hiệu micro" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div id="readingLiveMeterBar" class="progress-bar bg-success"></div>
+                </div>
+                <div id="readingLiveMeterHint" class="small text-secondary mt-1">Đọc chữ Hán ngay — vạch xanh nhấp nháy khi micro bắt được tiếng</div>
+              </div>
+              <div class="d-flex justify-content-center gap-2">
+                <button type="button" id="btnReadingStopRecord" class="btn btn-chinese-primary py-2 px-4 fw-bold shadow-sm">
+                  ⏹ Dừng &amp; Chấm điểm
+                </button>
+                <button type="button" id="btnReadingCancelRecord" class="btn btn-outline-secondary py-2 px-3">
+                  ✕ Hủy
+                </button>
+              </div>
+            </div>
+
+            <!-- State C: Đang phân tích (Analyzing) -->
+            <div id="readingStateAnalyzing" class="reading-state-box w-100 py-4 d-none" role="status" aria-live="polite">
+              <div class="state-spinner mx-auto mb-2" aria-hidden="true"></div>
+              <div class="fw-semibold text-dark">Đang phân tích phát âm...</div>
+              <div class="text-secondary small mt-1">Đang lắng nghe và đánh giá phát âm của bạn...</div>
+            </div>
+
+            <!-- State D: Kết quả (Result) -->
+            <div id="readingStateResult" class="reading-state-box w-100 py-2 d-none" role="region" aria-label="Kết quả đánh giá phát âm">
+              <!-- Score Badge Header -->
+              <div class="d-flex justify-content-center align-items-center gap-2 mb-2 flex-wrap">
+                <span id="readingOverallScoreBadge" class="reading-score-badge bg-success-subtle text-success border border-success-subtle fw-bold px-3 py-1 rounded-pill fs-5">--</span>
+                <span id="readingSrsRatingBadge" class="reading-score-badge fw-bold px-3 py-1 rounded-pill fs-5 border d-none"></span>
+                <span id="readingConfidenceBadge" class="badge bg-secondary-subtle text-secondary border d-none">Tin cậy cao</span>
+              </div>
+
+              <!-- Recognized Text (Only shown if ASR recognized text is available) -->
+              <div id="readingRecognizedTextContainer" class="small mb-2 p-2 bg-light rounded border text-start d-none">
+                <span class="text-secondary fw-semibold">Nhận diện được: </span>
+                <span id="readingRecognizedText" class="font-hanzi fw-bold text-dark"></span>
+              </div>
+
+              <!-- Summary Feedback Vi (Hidden per user preference to keep UI clean and non-technical) -->
+              <div id="readingResultSummary" class="p-2 rounded bg-light border text-start small mb-2 text-dark d-none"></div>
+
+              <!-- Component Details (Initials, Finals, Tones) -->
+              <div id="readingComponentsWrapper" class="p-2 rounded bg-light border text-start small mb-2 d-none">
+                <div class="fw-semibold text-secondary mb-1">Chi tiết thanh điệu ngữ âm:</div>
+                <div id="readingInitialsFeedback" class="mb-1 text-secondary"></div>
+                <div id="readingFinalsFeedback" class="mb-1 text-secondary"></div>
+                <div id="readingTonesFeedback" class="text-secondary"></div>
+              </div>
+
+              <!-- Retry Advice -->
+              <div id="readingRetryAdvice" class="small text-muted mb-3 text-start"></div>
+
+              <!-- Audio Controls: Replay User Audio / Sample / Re-record -->
+              <div class="d-flex justify-content-center align-items-center gap-2 flex-wrap mt-2 pt-2 border-top">
+                <button type="button" id="btnReadingPlayUserAudio" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1">
+                  🔊 Nghe lại giọng bạn
+                </button>
+                <button type="button" id="btnReadingPlaySampleAgain" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1">
+                  🎵 Nghe mẫu chuẩn
+                </button>
+                <button type="button" id="btnReadingRecordAgain" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1">
+                  🔄 Đọc lại
+                </button>
+              </div>
+            </div>
+
+            <!-- State E: Không thể chấm / Lỗi (Not Scorable / Error) -->
+            <div id="readingStateError" class="reading-state-box w-100 py-3 d-none" role="alert">
+              <div class="alert alert-warning py-2 px-3 small mx-auto text-start w-100 mb-3">
+                <div class="fw-bold mb-1" id="readingErrorTitle">Không thể đánh giá lượt đọc</div>
+                <div id="readingErrorMessage" class="mb-1"></div>
+                <div id="readingErrorAdvice" class="text-muted"></div>
+              </div>
+              <div class="d-flex justify-content-center align-items-center gap-2 flex-wrap">
+                <button type="button" id="btnReadingPlayErrorAudio" class="btn btn-outline-secondary btn-sm py-2 px-3 d-none">
+                  🔊 Nghe lại bản ghi
+                </button>
+                <button type="button" id="btnReadingTryAgain" class="btn btn-chinese-primary btn-sm py-2 px-4 fw-bold">
+                  Thử đọc lại
+                </button>
+                <button type="button" id="btnReadingSkipOnError" class="btn btn-outline-secondary btn-sm py-2 px-4 fw-bold">
+                  Bỏ qua &rarr;
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Next Action Button (Outside card, matching Writing and Listening) -->
+          <div id="readingNextContainer" class="writing-next-container mt-3">
+            <button type="button" id="btnReadingNext" class="btn btn-chinese-primary py-2 px-5 fw-bold shadow-sm fs-6 writing-next-hidden">
+              Sang từ tiếp theo &rarr;
+            </button>
+          </div>
+          <div class="text-secondary small mt-2 opacity-75">
+            <span>Phím tắt: [Space] Bắt đầu / Dừng / Tiếp theo &bull; [R] Nghe mẫu &bull; [Esc] Hủy ghi âm</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- State 6: Completed Session Screen -->
+      <section id="srsCompletedState" class="d-none text-center py-4">
+        <div class="srs-completion-card">
+          <div class="srs-completion-glyph mb-2" aria-hidden="true">完</div>
+          <h2 class="h4 fw-bold text-dark mb-1" id="srsCompletedTitle">Hoàn Thành Phiên Ôn Tập!</h2>
+          <p class="text-secondary small mb-4" id="srsCompletedDescription">Các đánh giá của bạn đã được ghi nhận vào tiến trình trí nhớ dài hạn.</p>
+
+          <div class="row g-2 mb-4 text-center justify-content-center">
+            <!-- Thống kê đánh giá SRS: Số thẻ hoàn thành, Học lại (1), Khó (2), Tốt (3), Dễ (4) -->
+            <div class="col-6 col-sm-4 col-md">
+              <div class="p-3 bg-light rounded border h-100">
+                <div class="text-secondary small">Số thẻ hoàn thành</div>
+                <div id="statTotalReviewed" class="h4 fw-bold text-dark mb-0">0</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-4 col-md">
+              <div class="p-3 bg-light rounded border h-100">
+                <div class="text-danger small">Học lại</div>
+                <div id="statAgainCount" class="h4 fw-bold text-danger mb-0">0</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-4 col-md">
+              <div class="p-3 bg-light rounded border h-100">
+                <div class="text-warning small" style="color: #b45309 !important;">Khó</div>
+                <div id="statHardCount" class="h4 fw-bold mb-0" style="color: #b45309;">0</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-6 col-md">
+              <div class="p-3 bg-light rounded border h-100">
+                <div class="text-primary small">Tốt</div>
+                <div id="statGoodCount" class="h4 fw-bold text-primary mb-0">0</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-6 col-md">
+              <div class="p-3 bg-light rounded border h-100">
+                <div class="text-success small">Dễ</div>
+                <div id="statEasyCount" class="h4 fw-bold text-success mb-0">0</div>
+              </div>
+            </div>
+          </div>
+          <span id="statGoodEasyCount" class="d-none" aria-hidden="true">0</span>
+
+          <!-- Bộ 3 nút hành động chuẩn: Ôn lại bài này, Chặng tiếp theo, Quay lại danh mục -->
+          <div class="d-flex justify-content-center gap-2 gap-sm-3 flex-wrap">
+            <button type="button" id="btnCompletionRestartLesson" class="btn btn-outline-secondary py-2 px-3 fw-bold">
+              🔄 Ôn lại bài này
+            </button>
+            <button type="button" id="btnCompletionNextChapter" class="btn btn-chinese-primary py-2 px-4 fw-bold shadow-sm">
+              Chặng tiếp theo &rarr;
+            </button>
+            <button type="button" id="btnCompletionBackToCatalog" class="btn btn-chinese-secondary py-2 px-3">
+              ← Quay lại danh mục
+            </button>
+            <a href="srs-dashboard.html" id="btnCompletionToDashboard" class="btn-chinese-outline py-2 px-3 text-decoration-none d-none">
+              📊 Tiến độ học tập
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Global Footer Landmark -->
+  <footer class="site-footer mt-auto py-4 border-top">
+    <div class="container-xl">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="brand-seal-mark" aria-hidden="true" style="width: 24px; height: 24px; font-size: 0.85rem;">字</span>
+          <span class="fw-semibold text-dark">Hán Ngữ &amp; Bộ Thủ</span>
+          <span class="text-muted small">&copy; 2026 E-learning Platform</span>
+        </div>
+        <ul class="list-inline mb-0 small text-secondary">
+          <li class="list-inline-item"><a href="index.html" class="text-decoration-none text-secondary">Trang chủ</a></li>
+          <li class="list-inline-item">&bull;</li>
+          <li class="list-inline-item"><a href="radicals.html" class="text-decoration-none text-secondary">Bộ thủ</a></li>
+          <li class="list-inline-item">&bull;</li>
+          <li class="list-inline-item"><a href="vocabulary.html" class="text-decoration-none text-secondary">Từ vựng</a></li>
+          <li class="list-inline-item">&bull;</li>
+          <li class="list-inline-item"><a href="lessons.html" class="text-decoration-none text-secondary">Bài học</a></li>
+          <li class="list-inline-item">&bull;</li>
+          <li class="list-inline-item"><a href="srs-review.html" class="text-decoration-none text-secondary">Ôn tập</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Verified Bootstrap 5.3.3 JS Bundle with Subresource Integrity (SRI) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Page Application Entry Point (Module) -->
+  <script type="module" src="js/pages/srs-review-page.js?v=20261213_05"></script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net; style-src-elem 'self' https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob: https:; connect-src 'self' https://cdn.jsdelivr.net http://localhost:8080 http://127.0.0.1:8080 https://*.up.railway.app https://*.onrender.com https://*.koyeb.app; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com">
+  <title>Quản Trị Vòng Đời Tài Khoản | Hán Ngữ &amp; Bộ Thủ</title>
+  <meta name="description" content="Khu vực quản trị vòng đời tài khoản dành cho Quản trị viên (Admin): Xem danh sách, tìm kiếm, lọc trạng thái, phân trang và cập nhật trạng thái hoạt động với cơ chế thu hồi token tức thì.">
+
+  <!-- Verified Bootstrap 5.3.3 CSS via CDN with Authenticated Subresource Integrity (SRI) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Scholarly Brand Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>管</text></svg>">
+
+  <!-- Core Design Tokens & Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=20261029_03">
+
+  <!-- Runtime Environment Configuration -->
+  <script src="js/config.js"></script>
+</head>
+<body>
+
+  <!-- Accessible Skip Link (WCAG 2.2 SC 2.4.1) -->
+  <a href="#mainContent" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <!-- Global Management Workspace Header Landmark -->
+  <header class="management-header sticky-top">
+    <div class="container-fluid px-3 px-lg-4">
+      <div class="d-flex align-items-center justify-content-between py-2">
+        <!-- Brand & Mobile Toggle Cluster -->
+        <div class="d-flex align-items-center gap-2 gap-lg-3">
+          <!-- Mobile Sidebar Toggle -->
+          <button class="btn btn-sm btn-chinese-outline d-lg-none" type="button" id="managementSidebarToggle" aria-label="Mở danh mục quản lý" aria-expanded="false" aria-controls="managementSidebar">
+            <span class="navbar-toggler-icon d-inline-block" style="width: 1.25em; height: 1.25em; vertical-align: middle;"></span>
+          </button>
+
+          <!-- Management Brand Identity (Directs to management.html) -->
+          <a class="management-brand d-flex align-items-center gap-2 text-decoration-none" href="management.html">
+            <span class="chinese-seal-icon" aria-hidden="true">管</span>
+            <div class="d-flex flex-column">
+              <span class="fw-bold fs-5 text-chinese-red lh-1">Hán Ngữ</span>
+              <span class="fs-7 text-secondary tracking-wide">QUẢN LÝ &amp; TÁC NGHIỆP</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Management User & Learner Gateway Cluster -->
+        <div class="d-flex align-items-center gap-2">
+
+          <!-- Session State Container (Auth cluster rendered authoritatively by nav.js) -->
+          <div id="navAuthContainer" class="d-flex align-items-center gap-2">
+            <a href="login.html" class="btn-chinese-secondary py-2 px-3 text-decoration-none">
+              Đăng nhập
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Management Workspace Outer Layout Wrapper -->
+  <div class="management-layout">
+    <!-- Management Sidebar Landmark -->
+    <aside id="managementSidebar" class="management-sidebar" aria-label="Điều hướng quản lý">
+      <div class="d-flex align-items-center justify-content-between p-3 border-bottom d-lg-none">
+        <span class="fw-bold small text-secondary">DANH MỤC QUẢN LÝ</span>
+        <button type="button" class="btn-close" id="managementSidebarClose" aria-label="Đóng menu quản lý"></button>
+      </div>
+      <nav class="management-sidebar-inner" aria-label="Danh mục chức năng quản lý">
+        <div id="managementSidebarNav">
+          <!-- Populated authoritatively by management-layout.js based on authenticated role -->
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="managementSidebarBackdrop" class="management-sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Content Landmark -->
+    <main id="mainContent" class="management-main-content">
+      <div class="container-xl creator-studio-wrapper">
+
+      <!-- Role Guard Message Container (Shown if unauthorized) -->
+      <div id="adminAuthGuardContainer" class="d-none mb-4">
+        <div class="creator-panel-card text-center py-5">
+          <div class="state-error-icon mx-auto mb-3" aria-hidden="true">&#9888;</div>
+          <h2 class="h5 fw-bold text-dark mb-2">Yêu Cầu Quyền Quản Trị Viên (Admin)</h2>
+          <p class="text-secondary small mb-4" id="adminAuthGuardMessage">
+            Bạn cần đăng nhập với vai trò Quản trị viên (Admin) để sử dụng trang quản trị vòng đời tài khoản.
+          </p>
+          <a href="login.html?redirect=admin-accounts.html" class="btn-chinese-primary">Đăng nhập tài khoản Admin</a>
+        </div>
+      </div>
+
+      <!-- Admin Accounts Workspace Section -->
+      <section id="adminAccountsWorkspaceSection" aria-labelledby="accountsHeading">
+        <!-- Page Header & Actions Bar -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <h1 id="accountsHeading" class="h3 fw-bold text-dark mb-1">Quản Trị Vòng Đời Tài Khoản</h1>
+            <p class="text-secondary small mb-0" id="accountsSubHeading">
+              Xem danh sách, tìm kiếm theo email/SĐT/họ tên, lọc và cập nhật trạng thái hoạt động của người dùng trong hệ thống.
+            </p>
+          </div>
+        </div>
+
+        <!-- Filter & Search Toolbar Card -->
+        <div class="creator-panel-card mb-4" id="accountToolbarCard">
+          <div class="row g-3 align-items-end">
+            <!-- Search Input -->
+            <div class="col-12 col-md-5 col-lg-5">
+              <label for="accountSearchInput" class="form-label small fw-semibold text-secondary mb-1">
+                Tìm kiếm tài khoản
+              </label>
+              <div class="input-group">
+                <input
+                  type="text"
+                  id="accountSearchInput"
+                  class="form-control"
+                  placeholder="Tìm theo email, SĐT hoặc họ tên..."
+                  aria-label="Tìm kiếm theo email, số điện thoại hoặc họ tên"
+                  autocomplete="off"
+                >
+                <button
+                  type="button"
+                  id="btnAccountClearSearch"
+                  class="btn btn-outline-secondary"
+                  aria-label="Xóa từ khóa tìm kiếm"
+                  title="Xóa tìm kiếm"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            <!-- Status Filter Select -->
+            <div class="col-12 col-md-4 col-lg-4">
+              <label for="statusFilterSelect" class="form-label small fw-semibold text-secondary mb-1">
+                Lọc trạng thái
+              </label>
+              <select id="statusFilterSelect" class="form-select" aria-label="Bộ lọc trạng thái tài khoản">
+                <option value="" selected>Tất cả trạng thái</option>
+                <option value="Active">Hoạt động (Active)</option>
+                <option value="Inactive">Tạm khóa (Inactive)</option>
+                <option value="Banned">Bị cấm (Banned)</option>
+              </select>
+            </div>
+
+            <!-- Controls: Result Count -->
+            <div class="col-12 col-md-3 col-lg-3 text-md-end">
+              <span id="accountResultCountBadge" class="badge-status badge-status-draft text-nowrap d-inline-block" aria-live="polite">
+                Đang tải...
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Three-State UI Container (Loading / Empty / Error) -->
+        <div id="accountStateContainer" aria-live="polite"></div>
+
+        <!-- Accounts Table Container -->
+        <div id="accountsTableContainer" class="creator-panel-card p-0 overflow-hidden d-none">
+          <div class="table-responsive table-responsive-clean" style="max-width: 100%;">
+            <table class="table table-hover align-middle mb-0 table-responsive-stacked" id="accountsTable">
+              <caption class="visually-hidden">Danh sách tài khoản người dùng và trạng thái hoạt động</caption>
+              <thead class="table-light border-bottom">
+                <tr>
+                  <th scope="col" class="py-3 px-3 text-center" style="width: 70px;">ID</th>
+                  <th scope="col" class="py-3 px-3" style="min-width: 190px;">Tài khoản (Email / SĐT)</th>
+                  <th scope="col" class="py-3 px-3" style="min-width: 160px;">Họ và tên</th>
+                  <th scope="col" class="py-3 px-3" style="min-width: 150px;">Vai trò</th>
+                  <th scope="col" class="text-center py-3 px-2" style="width: 130px;">Trạng thái</th>
+                  <th scope="col" class="py-3 px-3" style="width: 160px;">Thời gian tạo</th>
+                  <th scope="col" class="text-center py-3 px-3" style="min-width: 210px; width: 210px;">Hành động</th>
+                </tr>
+              </thead>
+              <tbody id="accountsTableBody">
+                <!-- Dynamically populated safely by admin-accounts-page.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Accessible Server-Side Pagination Landmark -->
+        <nav id="accountsPaginationNav" class="pagination-container justify-content-end mt-4 d-none mb-5" aria-label="Phân trang danh sách tài khoản">
+          <div class="pagination-controls" id="accountsPaginationList" role="group" aria-label="Điều khiển chuyển trang tài khoản">
+            <!-- Dynamically populated safely -->
+          </div>
+        </nav>
+      </section>
+
+    </div>
+  </main>
+  </div>
+
+  <!-- Status Mutation Native Dialog Modal (Task 9F.1 & POL-8D-01) -->
+  <dialog id="statusConfirmModal" class="dialog-chinese p-0 rounded-3 shadow-lg border-0" aria-labelledby="statusModalTitle" aria-describedby="statusModalDesc" aria-modal="true">
+    <div class="dialog-content p-4" style="max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto;">
+      <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom">
+        <div class="d-flex align-items-center gap-2">
+          <span class="chinese-seal-icon small text-chinese-red" aria-hidden="true">户</span>
+          <div>
+            <h2 id="statusModalTitle" class="h5 fw-bold text-chinese-red mb-0">Cập Nhật Trạng Thái Tài Khoản</h2>
+          </div>
+        </div>
+        <button type="button" id="btnCloseStatusModal" class="btn-close" aria-label="Đóng cửa sổ cập nhật trạng thái"></button>
+      </div>
+
+      <div>
+        <p id="statusModalDesc" class="text-secondary small mb-3">
+          Chọn trạng thái mới cho tài khoản người dùng dưới đây:
+        </p>
+
+        <!-- Target Account Identity Summary Box -->
+        <div class="p-3 bg-light rounded border mb-3">
+          <div class="d-flex align-items-center justify-content-between mb-1">
+            <span class="small text-secondary">Tài khoản (Email / SĐT):</span>
+            <strong class="text-dark small" id="modalTargetEmail">--</strong>
+          </div>
+          <div class="d-flex align-items-center justify-content-between mb-1">
+            <span class="small text-secondary">Họ và tên:</span>
+            <span class="text-dark small" id="modalTargetFullName">--</span>
+          </div>
+          <div class="d-flex align-items-center justify-content-between mb-1">
+            <span class="small text-secondary">Mã tài khoản (ID):</span>
+            <code class="small text-dark" id="modalTargetAccountId">#--</code>
+          </div>
+          <div class="d-flex align-items-center justify-content-between">
+            <span class="small text-secondary">Trạng thái hiện tại:</span>
+            <span id="modalCurrentStatusBadge" class="badge-status badge-status-active">Active</span>
+          </div>
+        </div>
+
+        <!-- New Status Selection -->
+        <div class="mb-3" id="modalStatusSelectGroup">
+          <label for="modalNewStatusSelect" class="form-label small fw-semibold text-secondary mb-1">
+            Trạng thái mới cần áp dụng:
+          </label>
+          <select id="modalNewStatusSelect" class="form-select form-select-sm">
+            <option value="Active">Hoạt động (Active)</option>
+            <option value="Inactive">Tạm khóa (Inactive)</option>
+            <option value="Banned">Bị cấm (Banned)</option>
+          </select>
+        </div>
+
+        <!-- Security Warning Notice (DEC-42: Server-side authorization_version invalidation) -->
+        <div class="alert alert-warning py-2 px-3 small mb-2 d-flex align-items-start gap-2" id="statusModalWarningNotice">
+          <span aria-hidden="true">&#9888;</span>
+          <div>
+            <strong>Lưu ý bảo mật:</strong> Thay đổi trạng thái tài khoản sẽ làm toàn bộ token và phiên làm việc hiện tại của tài khoản mục tiêu bị thu hồi tức thì theo cơ chế <code>authorization_version</code> phía máy chủ.
+          </div>
+        </div>
+
+        <!-- Self-Protection Warning Notice (POL-8D-01) -->
+        <div class="alert alert-danger py-2 px-3 small mb-2 d-none d-flex align-items-start gap-2" id="statusModalSelfProtectionNotice">
+          <span aria-hidden="true">&#9940;</span>
+          <div>
+            <strong>Bảo vệ tự thân (POL-8D-01):</strong> Đây là tài khoản Admin hiện đang đăng nhập của bạn. Giao diện và máy chủ không cho phép tự vô hiệu hóa hoặc khóa tài khoản của chính mình.
+          </div>
+        </div>
+
+        <!-- Modal Error Message Container -->
+        <div id="statusModalError" class="srs-field-error mt-2 d-none" role="alert"></div>
+      </div>
+
+      <div class="pt-3 border-top d-flex align-items-center justify-content-end gap-2 mt-3">
+        <button type="button" id="btnCancelStatusModal" class="btn btn-outline-secondary btn-sm">
+          Hủy bỏ
+        </button>
+        <button type="button" id="btnConfirmStatusUpdate" class="btn btn-chinese-primary btn-sm">
+          Xác nhận cập nhật
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+
+
+  <!-- Global Toast Notification Container (WCAG 2.2 SC 4.1.3) -->
+  <div id="toastContainer" class="toast-container-custom" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Global Footer Landmark -->
+  <footer class="site-footer mt-auto py-4">
+    <div class="container-xl text-center">
+      <p class="text-muted small mb-0">
+        &copy; 2026 Hán Ngữ &amp; Bộ Thủ. Nền tảng học chữ Hán trực quan &amp; ôn tập thông minh SRS.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Management Workspace Layout & Sidebar Component -->
+  <script type="module" src="js/ui/management-layout.js?v=20261029_03"></script>
+
+  <!-- Page Initialization Entrypoint -->
+  <script type="module" src="js/pages/admin-accounts-page.js?v=20261029_03"></script>
+</body>
+</html>

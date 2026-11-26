@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net; style-src-elem 'self' https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob: https:; connect-src 'self' https://cdn.jsdelivr.net http://localhost:8080 http://127.0.0.1:8080 https://*.up.railway.app https://*.onrender.com https://*.koyeb.app; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com">
+  <title>Giám Sát Bài Học Hệ Thống | Hán Ngữ Học Đường</title>
+  <meta name="description" content="Trung tâm giám sát toàn bộ bài học tiếng Trung trên toàn hệ thống dành cho Quản trị viên. Theo dõi vòng đời bài học, thu hồi vi phạm khẩn cấp và phê duyệt trọng tài tối cao.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>课</text></svg>">
+
+  <!-- Bootstrap 5.3.3 CSS via CDN with Subresource Integrity -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+
+  <!-- Custom Core Design System CSS -->
+  <link rel="stylesheet" href="css/style.css?v=20261105_06">
+</head>
+<body class="bg-chinese-cream">
+
+  <!-- Accessible Skip Link Landmark -->
+  <a href="#mainContent" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <!-- Management Workspace Header -->
+  <header class="management-header sticky-top">
+    <div class="container-fluid px-3 px-lg-4">
+      <div class="d-flex align-items-center justify-content-between py-2">
+        <div class="d-flex align-items-center gap-2 gap-lg-3">
+          <!-- Mobile Sidebar Toggle -->
+          <button class="btn btn-sm btn-chinese-outline d-lg-none" type="button" id="managementSidebarToggle" aria-label="Mở danh mục quản lý" aria-expanded="false" aria-controls="managementSidebar">
+            <span class="navbar-toggler-icon d-inline-block" style="width: 1.25em; height: 1.25em; vertical-align: middle;"></span>
+          </button>
+          <!-- Brand Logo -->
+          <a class="management-brand d-flex align-items-center gap-2 text-decoration-none" href="management.html">
+            <span class="chinese-seal-icon" aria-hidden="true">管</span>
+            <div class="d-flex flex-column">
+              <span class="fw-bold fs-5 text-chinese-red lh-1">Hán Ngữ</span>
+              <span class="fs-7 text-secondary tracking-wide">QUẢN LÝ &amp; TÁC NGHIỆP</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Session / Return to Learning Actions -->
+        <div class="d-flex align-items-center gap-2">
+          <div id="navAuthContainer" class="d-flex align-items-center gap-2">
+            <a href="login.html" class="btn-chinese-secondary py-2 px-3 text-decoration-none">
+              Đăng nhập
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Management Workspace Outer Layout Wrapper -->
+  <div class="management-layout">
+    <!-- Management Sidebar Landmark -->
+    <aside id="managementSidebar" class="management-sidebar" aria-label="Điều hướng quản lý">
+      <div class="d-flex align-items-center justify-content-between p-3 border-bottom d-lg-none">
+        <span class="fw-bold small text-secondary">DANH MỤC QUẢN LÝ</span>
+        <button type="button" class="btn-close" id="managementSidebarClose" aria-label="Đóng menu quản lý"></button>
+      </div>
+      <nav class="management-sidebar-inner" aria-label="Danh mục chức năng quản lý">
+        <div id="managementSidebarNav">
+          <!-- Populated authoritatively by management-layout.js based on authenticated role -->
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="managementSidebarBackdrop" class="management-sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Content Landmark -->
+    <main id="mainContent" class="management-main-content">
+      <div class="container-xl creator-studio-wrapper py-3">
+
+        <!-- Role Guard Message Container (Shown if unauthorized) -->
+        <div id="adminAuthGuardContainer" class="d-none mb-4">
+          <div class="creator-panel-card text-center py-5">
+            <div class="state-error-icon mx-auto mb-3" aria-hidden="true">&#9888;</div>
+            <h2 class="h5 fw-bold text-dark mb-2">Yêu Cầu Quyền Quản Trị Viên (Admin)</h2>
+            <p class="text-secondary small mb-4" id="adminAuthGuardMessage">
+              Bạn cần đăng nhập với vai trò Quản trị viên (Admin) để sử dụng màn hình giám sát bài học hệ thống.
+            </p>
+            <a href="login.html" class="btn-chinese-primary py-2 px-4 text-decoration-none">
+              Đăng nhập Quản trị
+            </a>
+          </div>
+        </div>
+
+        <!-- Main Admin Lessons Content Panel -->
+        <div id="adminLessonsMainContent">
+
+          <!-- Page Header & Oversight Banner -->
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <div>
+              <h1 class="h3 fw-bold text-dark mb-1">
+                Quản Lý &amp; Đẩy Bài Học Hệ Thống
+              </h1>
+              <p class="text-secondary small mb-0">
+                Biên soạn, nhập từ Excel và phát hành trực tiếp bài học đến học viên.
+              </p>
+            </div>
+            <div class="d-flex align-items-center gap-2 ms-auto flex-shrink-0">
+              <button type="button" class="btn btn-chinese-secondary d-flex align-items-center gap-2" id="btnOpenImportLessonModal" title="Nhập bài học từ tệp bảng tính Excel">
+                <span aria-hidden="true">📊</span>
+                <span>Nhập từ Excel</span>
+              </button>
+              <button type="button" class="btn btn-chinese-primary d-flex align-items-center gap-2" id="btnOpenCreateLessonModal" title="Tạo bài học mới">
+                <span aria-hidden="true" class="fw-bold fs-5 leading-none">＋</span>
+                <span>Tạo bài học mới</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Lesson Search Toolbar Card -->
+          <div class="creator-panel-card mb-4" id="lessonToolbarCard">
+            <div class="row g-3 align-items-end">
+              <div class="col-12 col-md-8">
+                <label for="lessonSearchInput" class="form-label small fw-semibold text-secondary mb-1">
+                  Tìm kiếm bài học
+                </label>
+                <div class="input-group">
+                  <input
+                    type="text"
+                    id="lessonSearchInput"
+                    class="form-control"
+                    placeholder="Tìm theo tiêu đề hoặc ID bài học..."
+                    aria-label="Tìm kiếm theo tiêu đề hoặc ID bài học"
+                    autocomplete="off"
+                  >
+                  <button
+                    type="button"
+                    id="btnLessonClearSearch"
+                    class="btn btn-outline-secondary"
+                    aria-label="Xóa từ khóa tìm kiếm"
+                    title="Xóa tìm kiếm"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+              <div class="col-12 col-md-4 text-md-end">
+                <span id="lessonResultCount" class="badge-status badge-status-draft text-nowrap d-inline-block" aria-live="polite">
+                  Đang tải...
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic State Container (Loading / Empty / Error States) -->
+          <div id="lessonStateContainer" class="mb-4"></div>
+
+          <!-- Lessons Data Table Card -->
+          <div class="creator-panel-card p-0 overflow-hidden shadow-xs mb-4 d-none" id="lessonTableCard">
+            <div class="table-responsive-clean" style="max-width: 100%;">
+              <table class="table creator-table align-middle mb-0 table-hover table-responsive-stacked" id="lessonTable">
+                <caption class="visually-hidden">Danh sách toàn bộ bài học trong hệ thống</caption>
+                <thead class="table-light text-secondary small text-uppercase">
+                  <tr>
+                    <th scope="col" class="text-center py-3 ps-3" style="width: 70px;">ID</th>
+                    <th scope="col" class="py-3">Tên bài học</th>
+                    <th scope="col" class="text-center py-3" style="width: 120px;">Số từ vựng</th>
+                    <th scope="col" class="py-3" style="width: 160px;">Cập nhật</th>
+                    <th scope="col" class="text-end py-3 pe-3" style="min-width: 140px; width: 140px;">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="lessonTableBody" class="border-top-0">
+                  <!-- Dynamically constructed using safe DOM in admin-lessons-page.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Standardized First/Last Pagination Footer -->
+            <nav id="lessonPaginationNav" class="pagination-container justify-content-end p-3 border-top d-none" aria-label="Phân trang danh sách bài học">
+              <div class="pagination-controls" id="lessonPaginationList" role="group" aria-label="Điều khiển chuyển trang bài học">
+                <!-- Pagination buttons generated dynamically -->
+              </div>
+            </nav>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 1: UNIFIED LESSON FORM MODAL (CREATE / EDIT)                        -->
+  <!-- ========================================================================= -->
+  <dialog id="lessonFormModal" class="dialog-chinese p-0 rounded-3 shadow-lg border-0" aria-labelledby="lessonFormModalTitle" aria-modal="true">
+    <div class="dialog-content p-4" style="max-width: 800px; width: 100%; max-height: 90vh; overflow-y: auto;">
+      <!-- Header -->
+      <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom">
+        <div class="d-flex align-items-center gap-2">
+          <span class="chinese-seal-icon small" aria-hidden="true">课</span>
+          <div>
+            <h2 class="h5 fw-bold text-chinese-red mb-0" id="lessonFormModalTitle">
+              Thêm Bài Học Mới
+            </h2>
+            <p class="text-secondary small mb-0" id="lessonFormModalSubtitle">
+              Thiết lập tiêu đề bài học và thêm các từ vựng cấu thành vào giáo trình.
+            </p>
+          </div>
+        </div>
+        <button type="button" class="btn-close" id="lessonFormModalCloseBtn" aria-label="Đóng"></button>
+      </div>
+
+      <form id="lessonForm" novalidate>
+        <!-- Section 1: Lesson Title -->
+        <div class="mb-3">
+          <label for="lessonFormTitleInput" class="form-label small fw-semibold text-dark mb-1">
+            Tiêu đề bài học <span class="text-danger">*</span>
+          </label>
+          <input
+            type="text"
+            id="lessonFormTitleInput"
+            class="form-control form-control-chinese"
+            placeholder="Ví dụ: Bài 01 - Chào hỏi cơ bản"
+            maxlength="200"
+            required
+            autocomplete="off"
+          >
+          <div class="form-text small text-secondary">Tiêu đề bài học tối đa 200 ký tự.</div>
+        </div>
+
+        <!-- Section 2: Vocab Search & Add -->
+        <div class="card p-3 bg-light border-0 rounded-2 mb-3">
+          <label for="lessonFormVocabSearch" class="form-label small fw-semibold text-dark mb-1">
+            Thêm từ vựng vào bài học
+          </label>
+          <div class="input-group">
+            <input
+              type="text"
+              id="lessonFormVocabSearch"
+              class="form-control form-control-chinese"
+              placeholder="Nhập chữ Hán, Pinyin, nghĩa hoặc ID từ vựng..."
+              autocomplete="off"
+            >
+            <button type="button" id="btnAddVocabToForm" class="btn btn-chinese-primary d-flex align-items-center gap-1">
+              <span aria-hidden="true">＋</span>
+              <span>Thêm vào bài</span>
+            </button>
+          </div>
+          <!-- Auto-suggestion / search results container -->
+          <div id="lessonFormVocabSearchResults" class="list-group mt-2 d-none" style="max-height: 200px; overflow-y: auto;"></div>
+          <div class="form-text small text-muted">
+            Tìm kiếm từ kho từ điển để thêm vào bài học. Tối đa 20 từ vựng cho mỗi bài học.
+          </div>
+        </div>
+
+        <!-- Section 3: Vocabularies List in Lesson -->
+        <div class="mb-3">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="small fw-semibold text-dark">
+              Danh sách từ vựng trong bài (<span id="lessonFormVocabCount">0</span>/20)
+            </span>
+          </div>
+
+          <div class="table-responsive border rounded-2" style="max-height: 280px; overflow-y: auto;">
+            <table class="table table-hover align-middle mb-0" id="formVocabTable">
+              <caption class="visually-hidden">Danh sách từ vựng trong bài học</caption>
+              <thead class="table-light small">
+                <tr>
+                  <th scope="col" class="text-center" style="width: 50px;">STT</th>
+                  <th scope="col" style="width: 100px;">Chữ Hán</th>
+                  <th scope="col" style="width: 120px;">Pinyin</th>
+                  <th scope="col">Nghĩa tiếng Việt</th>
+                  <th scope="col" class="text-end pe-3" style="width: 140px;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="formVocabTbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Error Feedback Area -->
+        <div id="lessonFormModalError" class="alert alert-danger py-2 px-3 small mb-3 d-none" role="alert"></div>
+
+        <!-- Actions Footer -->
+        <div class="d-flex align-items-center justify-content-end gap-2 pt-3 border-top">
+          <button type="button" id="btnCancelLessonForm" class="btn-chinese-secondary">
+            Hủy bỏ
+          </button>
+          <button type="button" id="btnSaveLessonForm" class="btn-chinese-primary">
+            <span id="saveLessonFormSpinner" class="spinner-border spinner-border-sm me-1 d-none" role="status" aria-hidden="true"></span>
+            <span id="saveLessonFormText">Lưu bài học</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 2: IMPORT LESSON FROM EXCEL MODAL                                   -->
+  <!-- ========================================================================= -->
+  <dialog id="importExcelModal" class="dialog-chinese p-0 rounded-3 shadow-lg border-0" aria-labelledby="importExcelModalTitle" aria-modal="true">
+    <div class="dialog-content p-4" style="max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto;">
+      <!-- Header -->
+      <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom">
+        <div class="d-flex align-items-center gap-2">
+          <span class="chinese-seal-icon small" aria-hidden="true">📊</span>
+          <div>
+            <h2 class="h5 fw-bold text-chinese-red mb-0" id="importExcelModalTitle">
+              Nhập Bài Học Từ Excel
+            </h2>
+            <p class="text-secondary small mb-0">
+              Tải lên tệp bảng tính (.xlsx) để tự động khởi tạo bài học và từ vựng.
+            </p>
+          </div>
+        </div>
+        <button type="button" class="btn-close" id="importExcelModalCloseBtn" aria-label="Đóng"></button>
+      </div>
+
+      <!-- File Picker -->
+      <div class="mb-3">
+        <label for="importExcelFileInput" class="form-label small fw-semibold text-dark mb-1">
+          Chọn tệp bảng tính Excel (.xlsx) <span class="text-danger">*</span>
+        </label>
+        <div class="input-group">
+          <input
+            type="file"
+            id="importExcelFileInput"
+            class="form-control"
+            accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          >
+          <button type="button" id="btnPreviewImportExcel" class="btn btn-chinese-secondary d-flex align-items-center gap-1">
+            <span id="previewImportSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+            <span>Xem trước</span>
+          </button>
+        </div>
+        <div class="form-text small text-secondary">
+          Hỗ trợ tệp định dạng .xlsx tiêu chuẩn, kích thước tối đa 10 MB.
+        </div>
+      </div>
+
+      <!-- Lesson Title Input -->
+      <div class="mb-3">
+        <label for="importExcelTitleInput" class="form-label small fw-semibold text-dark mb-1">
+          Tiêu đề bài học <span class="text-danger">*</span>
+        </label>
+        <input
+          type="text"
+          id="importExcelTitleInput"
+          class="form-control form-control-chinese"
+          placeholder="Nhập tiêu đề cho bài học nhập từ Excel..."
+          maxlength="200"
+          required
+          autocomplete="off"
+        >
+      </div>
+
+      <!-- Preview Report Box -->
+      <div id="importExcelPreviewArea" class="p-3 bg-light rounded border mb-3 d-none">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <strong class="small text-dark">Kết quả kiểm tra trước:</strong>
+          <span id="importPreviewBadge" class="badge bg-success">Hợp lệ</span>
+        </div>
+        <div class="row g-2 text-center small mb-2">
+          <div class="col-4">
+            <div class="p-2 bg-white rounded border">
+              <span class="text-muted d-block">Tổng dòng</span>
+              <strong id="importTotalRows" class="fs-6 text-dark">0</strong>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="p-2 bg-white rounded border">
+              <span class="text-muted d-block">Từ hợp lệ</span>
+              <strong id="importValidRows" class="fs-6 text-success">0</strong>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="p-2 bg-white rounded border">
+              <span class="text-muted d-block">Dòng lỗi</span>
+              <strong id="importInvalidRows" class="fs-6 text-danger">0</strong>
+            </div>
+          </div>
+        </div>
+        <div id="importPreviewSampleContainer" class="small text-secondary" style="max-height: 120px; overflow-y: auto;"></div>
+      </div>
+
+      <!-- Error Feedback Area -->
+      <div id="importExcelModalError" class="alert alert-danger py-2 px-3 small mb-3 d-none" role="alert"></div>
+
+      <!-- Actions Footer -->
+      <div class="d-flex align-items-center justify-content-end gap-2 pt-3 border-top">
+        <button type="button" id="btnCancelImportExcel" class="btn-chinese-secondary">
+          Hủy bỏ
+        </button>
+        <button type="button" id="btnConfirmImportExcel" class="btn-chinese-primary">
+          <span id="confirmImportSpinner" class="spinner-border spinner-border-sm me-1 d-none" role="status" aria-hidden="true"></span>
+          <span id="confirmImportText">Xác nhận nhập vào hệ thống</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 3: DELETE LESSON CONFIRMATION MODAL                                 -->
+  <!-- ========================================================================= -->
+  <dialog id="deleteLessonModal" class="dialog-chinese p-0 rounded-3 shadow-lg border-0" aria-labelledby="deleteLessonModalTitle" aria-modal="true">
+    <div class="dialog-content p-4" style="max-width: 480px; width: 100%;">
+      <!-- Header -->
+      <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom">
+        <h2 id="deleteLessonModalTitle" class="h5 fw-bold text-danger mb-0">
+          Xác Nhận Xóa Bài Học
+        </h2>
+        <button type="button" id="deleteLessonModalCloseBtn" class="btn-close" aria-label="Đóng hộp thoại"></button>
+      </div>
+
+      <!-- Warning Note -->
+      <div class="alert alert-warning py-2 px-3 small mb-3" role="note">
+        <div class="d-flex align-items-start gap-2">
+          <span aria-hidden="true" class="fs-5">&#9888;</span>
+          <div>
+            <strong>Hành động mang tính vĩnh viễn:</strong>
+            <span>Bài học bị xóa sẽ không thể hoàn tác. Các từ vựng trong bài học vẫn được giữ nguyên trong từ điển hệ thống.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Target Info Card -->
+      <div class="p-3 bg-light rounded-2 border mb-3 text-center">
+        <div class="text-muted small mb-1">Bài học mục tiêu:</div>
+        <div id="deleteLessonTargetTitle" class="fw-bold fs-5 text-chinese-red mb-1">
+          —
+        </div>
+        <div class="text-secondary small">
+          Mã định danh ID: <code id="deleteLessonTargetId" class="fw-bold">#—</code> &bull; <span id="deleteLessonTargetVocabCount">0</span> từ vựng
+        </div>
+      </div>
+
+      <!-- Error Feedback Area -->
+      <div id="deleteLessonModalError" class="alert alert-danger py-2 px-3 small mb-3 d-none" role="alert"></div>
+
+      <!-- Actions Footer -->
+      <div class="d-flex align-items-center justify-content-end gap-2 pt-3 border-top">
+        <button type="button" id="btnCancelDeleteLesson" class="btn-chinese-secondary">
+          Hủy bỏ
+        </button>
+        <button type="button" id="btnConfirmDeleteLesson" class="btn btn-danger">
+          <span id="deleteLessonBtnSpinner" class="spinner-border spinner-border-sm me-1 d-none" role="status" aria-hidden="true"></span>
+          <span id="deleteLessonBtnText">Xác nhận xóa vĩnh viễn</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Global Toast Notification Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Global Footer -->
+  <footer class="footer-container bg-chinese-dark text-white py-4 mt-auto">
+    <div class="container-xl">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="chinese-seal-icon small" aria-hidden="true">字</span>
+          <span class="small text-white-50">Hán Ngữ Học Đường &copy; 2026. Phân hệ Quản trị Bài học Toàn hệ thống.</span>
+        </div>
+        <div class="small text-white-50">
+          Trọng tài Tối cao &bull; An toàn &bull; Minh bạch
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3.3 JS Bundle via CDN with Subresource Integrity -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+
+  <!-- Application Configuration & Page Script -->
+  <script type="module" src="js/config.js?v=20261105_06"></script>
+  <!-- Management Workspace Layout & Sidebar Component -->
+  <script type="module" src="js/ui/management-layout.js?v=20261105_06"></script>
+
+  <script type="module" src="js/pages/admin-lessons-page.js?v=20261106_02"></script>
+</body>
+</html>

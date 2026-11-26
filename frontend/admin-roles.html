@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net; style-src-elem 'self' https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob: https:; connect-src 'self' https://cdn.jsdelivr.net http://localhost:8080 http://127.0.0.1:8080 https://*.up.railway.app https://*.onrender.com https://*.koyeb.app; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com">
+  <title>Quản Trị Phân Quyền Vai Trò | Hán Ngữ &amp; Bộ Thủ</title>
+  <meta name="description" content="Giao diện quản trị danh mục vai trò hệ thống và phân quyền vai trò cho người dùng dành riêng cho Quản trị viên (Admin).">
+
+  <!-- Verified Bootstrap 5.3.3 CSS via CDN with Authenticated Subresource Integrity (SRI) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Scholarly Brand Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>字</text></svg>">
+
+  <!-- Core Design Tokens & Styles -->
+  <link rel="stylesheet" href="css/style.css?v=20261105_06">
+
+  <!-- Runtime Environment Configuration -->
+  <script src="js/config.js"></script>
+</head>
+<body class="bg-chinese-surface text-chinese-text">
+
+  <!-- Accessibility Skip Link -->
+  <a href="#mainContent" class="skip-link">Chuyển đến nội dung chính</a>
+
+    <!-- Management Workspace Header -->
+  <header class="management-header sticky-top">
+    <div class="container-fluid px-3 px-lg-4">
+      <div class="d-flex align-items-center justify-content-between py-2">
+        <div class="d-flex align-items-center gap-2 gap-lg-3">
+          <!-- Mobile Sidebar Toggle -->
+          <button class="btn btn-sm btn-chinese-outline d-lg-none" type="button" id="managementSidebarToggle" aria-label="Mở danh mục quản lý" aria-expanded="false" aria-controls="managementSidebar">
+            <span class="navbar-toggler-icon d-inline-block" style="width: 1.25em; height: 1.25em; vertical-align: middle;"></span>
+          </button>
+          <!-- Brand Logo -->
+          <a class="management-brand d-flex align-items-center gap-2 text-decoration-none" href="management.html">
+            <span class="chinese-seal-icon" aria-hidden="true">管</span>
+            <div class="d-flex flex-column">
+              <span class="fw-bold fs-5 text-chinese-red lh-1">Hán Ngữ</span>
+              <span class="fs-7 text-secondary tracking-wide">QUẢN LÝ &amp; TÁC NGHIỆP</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Session / Return to Learning Actions -->
+        <div class="d-flex align-items-center gap-2">
+          <div id="navAuthContainer" class="d-flex align-items-center gap-2">
+            <a href="login.html" class="btn-chinese-secondary py-2 px-3 text-decoration-none">
+              Đăng nhập
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+    <!-- Management Workspace Outer Layout Wrapper -->
+  <div class="management-layout">
+    <!-- Management Sidebar Landmark -->
+    <aside id="managementSidebar" class="management-sidebar" aria-label="Điều hướng quản lý">
+      <div class="d-flex align-items-center justify-content-between p-3 border-bottom d-lg-none">
+        <span class="fw-bold small text-secondary">DANH MỤC QUẢN LÝ</span>
+        <button type="button" class="btn-close" id="managementSidebarClose" aria-label="Đóng menu quản lý"></button>
+      </div>
+      <nav class="management-sidebar-inner" aria-label="Danh mục chức năng quản lý">
+        <div id="managementSidebarNav">
+          <!-- Populated authoritatively by management-layout.js based on authenticated role -->
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="managementSidebarBackdrop" class="management-sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Content Landmark -->
+    <main id="mainContent" class="management-main-content">
+    <div class="container-xl creator-studio-wrapper">
+
+
+      <!-- Role Guard Message Container (Shown if unauthorized) -->
+      <div id="adminAuthGuardContainer" class="d-none mb-4">
+        <div class="creator-panel-card text-center py-5">
+          <div class="state-error-icon mx-auto mb-3" aria-hidden="true">&#9888;</div>
+          <h2 class="h5 fw-bold text-dark mb-2">Yêu Cầu Quyền Quản Trị Viên (Admin)</h2>
+          <p class="text-secondary small mb-4" id="adminAuthGuardMessage">
+            Bạn cần đăng nhập với vai trò Quản trị viên (Admin) để sử dụng trang phân quyền vai trò hệ thống.
+          </p>
+          <a href="login.html?redirect=admin-roles.html" class="btn-chinese-primary">Đăng nhập tài khoản Admin</a>
+        </div>
+      </div>
+
+      <!-- Admin Roles Workspace Section -->
+      <section id="adminRolesWorkspaceSection" aria-labelledby="rolesHeading">
+        <!-- Page Header & Actions Bar -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <h1 id="rolesHeading" class="h3 fw-bold text-dark mb-1">Quản Trị Phân Quyền Vai Trò</h1>
+            <p class="text-secondary small mb-0" id="rolesSubHeading">
+              Gán hoặc thu hồi vai trò cho người dùng trong hệ thống với cơ chế bảo vệ tự thân (POL-8D-02).
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. Account Search & Selection Card -->
+        <div class="creator-panel-card mb-4" id="accountToolbarCard">
+          <div class="row g-3 align-items-end">
+            <!-- Search Input -->
+            <div class="col-12 col-md-8">
+              <label for="accountSearchInput" class="form-label small fw-semibold text-secondary mb-1">
+                Tìm kiếm tài khoản
+              </label>
+              <div class="input-group">
+                <input
+                  type="text"
+                  id="accountSearchInput"
+                  class="form-control"
+                  placeholder="Tìm theo email, SĐT hoặc họ tên..."
+                  aria-label="Tìm kiếm theo email, số điện thoại hoặc họ tên"
+                  autocomplete="off"
+                >
+                <button
+                  type="button"
+                  id="btnAccountClearSearch"
+                  class="btn btn-outline-secondary"
+                  aria-label="Xóa từ khóa tìm kiếm"
+                  title="Xóa tìm kiếm"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            <!-- Result Count -->
+            <div class="col-12 col-md-4 text-md-end">
+              <span id="accountResultCountBadge" class="badge-status badge-status-draft text-nowrap d-inline-block" aria-live="polite">
+                Đang tải...
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback & Three-State UI Container (Loading / Empty / Error) -->
+        <div id="accountStateContainer" class="mb-4" aria-live="polite"></div>
+
+        <!-- 3. Accounts Table Container -->
+        <div id="accountsTableContainer" class="creator-panel-card p-0 overflow-hidden mb-4 d-none">
+          <div class="table-responsive table-responsive-clean" style="max-width: 100%;">
+            <table class="table align-middle mb-0" id="accountsTable" aria-describedby="rolesHeading">
+              <caption class="visually-hidden">Danh sách tài khoản người dùng và vai trò hệ thống</caption>
+              <thead class="table-light text-secondary small text-uppercase">
+                <tr>
+                  <th scope="col" class="py-3 px-3 text-center" style="width: 80px;">ID</th>
+                  <th scope="col" class="py-3 px-3" style="min-width: 200px;">Email / SĐT</th>
+                  <th scope="col" class="py-3 px-3" style="min-width: 160px;">Họ và tên</th>
+                  <th scope="col" class="py-3 px-3" style="min-width: 220px;">Vai trò hiện tại</th>
+                  <th scope="col" class="py-3 px-2 text-center" style="width: 130px;">Trạng thái</th>
+                  <th scope="col" class="py-3 px-3 text-center" style="width: 150px;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="accountsTableBody">
+                <!-- Populated dynamically via safe DOM creation -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. Server Pagination Container -->
+        <nav id="accountsPaginationNav" class="pagination-container justify-content-end mt-4 d-none mb-5" aria-label="Phân trang danh sách tài khoản">
+          <div class="pagination-controls" id="accountsPaginationList" role="group" aria-label="Điều khiển chuyển trang tài khoản">
+            <!-- Rendered dynamically -->
+          </div>
+        </nav>
+
+      </section>
+    </div>
+      </main>
+  </div>
+
+  <!-- =========================================================================
+       ROLE ASSIGNMENT MODAL DIALOG (Native HTML5 <dialog> with WAI-ARIA)
+       ========================================================================= -->
+  <dialog id="roleAssignmentModal" class="dialog-chinese p-0 rounded-3 shadow-lg border-0" aria-labelledby="roleModalTitle" aria-describedby="roleModalDesc" aria-modal="true">
+    <div class="dialog-content p-4" style="max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto;">
+      <!-- Modal Header -->
+      <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom">
+        <div class="d-flex align-items-center gap-2">
+          <span class="chinese-seal-icon small text-chinese-red" aria-hidden="true">权</span>
+          <div>
+            <h2 id="roleModalTitle" class="h5 fw-bold text-chinese-red mb-0">Phân Quyền Vai Trò Tài Khoản</h2>
+          </div>
+        </div>
+        <button type="button" id="btnCloseRoleModal" class="btn-close" aria-label="Đóng hộp thoại phân quyền"></button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div>
+        <!-- Compact Target Account Header -->
+        <div class="p-2 px-3 bg-light rounded border mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <div class="small">
+            <span class="text-secondary">Tài khoản:</span>
+            <strong id="modalTargetEmail" class="text-dark ms-1">—</strong>
+            <span class="text-muted ms-2">(<span id="modalTargetFullName">—</span>)</span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <code id="modalTargetAccountId" class="small text-muted">#—</code>
+            <span id="modalTargetSelfBadge" class="badge bg-secondary small d-none">Bạn</span>
+          </div>
+        </div>
+
+        <p id="roleModalDesc" class="visually-hidden">
+          Cập nhật toàn bộ tập hợp vai trò được gán cho tài khoản người dùng
+        </p>
+
+        <!-- Current Server Roles Preview (Compact) -->
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="small fw-semibold text-secondary">Vai trò hiện tại:</span>
+          <div id="modalCurrentRolesContainer" class="d-flex flex-wrap gap-1 align-items-center">
+            <!-- Populated dynamically with badges -->
+          </div>
+        </div>
+
+        <!-- Role Selection Form -->
+        <form id="roleAssignmentForm" novalidate>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold text-secondary mb-1">
+              Chọn vai trò mới (1 vai trò duy nhất):
+            </label>
+            <!-- Checkboxes Container -->
+            <div id="roleCheckboxesContainer" class="d-flex flex-column gap-1" role="group" aria-label="Danh sách vai trò lựa chọn">
+              <!-- Dynamically populated checkboxes -->
+            </div>
+          </div>
+
+          <!-- Self-Demotion Defense Note (POL-8D-02) -->
+          <div id="modalSelfDemotionNotice" class="alert alert-warning py-1 px-2 small mb-2 d-none" role="note">
+            <span aria-hidden="true">&#9888;</span> <strong>Bảo vệ tự thân (POL-8D-02):</strong> Không thể tự tước quyền Admin của chính mình.
+          </div>
+
+          <!-- Subtle Security Notice -->
+          <div class="text-muted small mb-2 d-flex align-items-center gap-1" id="roleModalWarningNotice">
+            <span aria-hidden="true">&#8505;</span>
+            <span style="font-size: 0.8rem;">Thay đổi vai trò sẽ thu hồi toàn bộ token hiện tại của tài khoản (DEC-42).</span>
+          </div>
+
+          <!-- No-Change / Unchanged Roles Indicator -->
+          <div id="roleModalNoChangeNotice" class="text-muted small fst-italic mb-2 d-none" role="status">
+            * Vai trò đã chọn trùng khớp với hiện tại (Không có thay đổi).
+          </div>
+
+          <!-- Error Feedback Area -->
+          <div id="roleModalError" class="alert alert-danger py-2 px-3 small mb-2 d-none" role="alert" aria-live="assertive"></div>
+        </form>
+      </div>
+
+      <!-- Modal Actions Footer -->
+      <div class="pt-3 border-top d-flex align-items-center justify-content-end gap-2 mt-3">
+        <button type="button" id="btnCancelRoleModal" class="btn btn-outline-secondary btn-sm">
+          Hủy bỏ
+        </button>
+        <button type="button" id="btnSaveRoles" class="btn btn-chinese-primary btn-sm">
+          Lưu phân quyền
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Global Toast Notification Container (WCAG 2.2 SC 4.1.3) -->
+  <div id="toastContainer" class="toast-container-custom" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Global Application Footer -->
+  <footer class="site-footer mt-auto py-4">
+    <div class="container-xl text-center">
+      <p class="text-muted small mb-0">
+        &copy; 2026 Hán Ngữ &amp; Bộ Thủ. Nền tảng học chữ Hán trực quan &amp; ôn tập thông minh SRS.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Management Workspace Layout & Sidebar Component -->
+  <script type="module" src="js/ui/management-layout.js?v=20261105_06"></script>
+
+  <!-- Page Initialization Entrypoint -->
+  <script type="module" src="js/pages/admin-roles-page.js?v=20261105_06"></script>
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net; style-src-elem 'self' https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' blob: https:; connect-src 'self' https://cdn.jsdelivr.net http://localhost:8080 http://127.0.0.1:8080 https://*.up.railway.app https://*.onrender.com https://*.koyeb.app; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube-nocookie.com">
+  <title>Quản Trị Danh Mục Bộ Thủ | Hán Ngữ &amp; Bộ Thủ</title>
+  <meta name="description" content="Giao diện quản trị danh mục 214 Bộ thủ Khang Hy dành riêng cho Quản trị viên (Admin).">
+
+  <!-- Verified Bootstrap 5.3.3 CSS via CDN with Authenticated Subresource Integrity (SRI) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Scholarly Brand Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>字</text></svg>">
+
+  <!-- Core Design Tokens & Styles -->
+  <link rel="stylesheet" href="css/style.css?v=20261029_03">
+
+  <!-- Runtime Environment Configuration -->
+  <script src="js/config.js?v=20261029_03"></script>
+</head>
+<body class="bg-chinese-surface text-chinese-text">
+
+  <!-- Accessibility Skip Link -->
+  <a href="#mainContent" class="skip-link">Chuyển đến nội dung chính</a>
+
+    <!-- Management Workspace Header -->
+  <header class="management-header sticky-top">
+    <div class="container-fluid px-3 px-lg-4">
+      <div class="d-flex align-items-center justify-content-between py-2">
+        <div class="d-flex align-items-center gap-2 gap-lg-3">
+          <!-- Mobile Sidebar Toggle -->
+          <button class="btn btn-sm btn-chinese-outline d-lg-none" type="button" id="managementSidebarToggle" aria-label="Mở danh mục quản lý" aria-expanded="false" aria-controls="managementSidebar">
+            <span class="navbar-toggler-icon d-inline-block" style="width: 1.25em; height: 1.25em; vertical-align: middle;"></span>
+          </button>
+          <!-- Brand Logo -->
+          <a class="management-brand d-flex align-items-center gap-2 text-decoration-none" href="management.html">
+            <span class="chinese-seal-icon" aria-hidden="true">管</span>
+            <div class="d-flex flex-column">
+              <span class="fw-bold fs-5 text-chinese-red lh-1">Hán Ngữ</span>
+              <span class="fs-7 text-secondary tracking-wide">QUẢN LÝ &amp; TÁC NGHIỆP</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Session / Return to Learning Actions -->
+        <div class="d-flex align-items-center gap-2">
+          <div id="navAuthContainer" class="d-flex align-items-center gap-2">
+            <a href="login.html" class="btn-chinese-secondary py-2 px-3 text-decoration-none">
+              Đăng nhập
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+    <!-- Management Workspace Outer Layout Wrapper -->
+  <div class="management-layout">
+    <!-- Management Sidebar Landmark -->
+    <aside id="managementSidebar" class="management-sidebar" aria-label="Điều hướng quản lý">
+      <div class="d-flex align-items-center justify-content-between p-3 border-bottom d-lg-none">
+        <span class="fw-bold small text-secondary">DANH MỤC QUẢN LÝ</span>
+        <button type="button" class="btn-close" id="managementSidebarClose" aria-label="Đóng menu quản lý"></button>
+      </div>
+      <nav class="management-sidebar-inner" aria-label="Danh mục chức năng quản lý">
+        <div id="managementSidebarNav">
+          <!-- Populated authoritatively by management-layout.js based on authenticated role -->
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="managementSidebarBackdrop" class="management-sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Content Landmark -->
+    <main id="mainContent" class="management-main-content">
+      <div class="container-xl creator-studio-wrapper py-3">
+
+      <!-- Role Guard Message Container (Shown if unauthorized) -->
+      <div id="adminAuthGuardContainer" class="d-none mb-4">
+        <div class="creator-panel-card text-center py-5">
+          <div class="state-error-icon mx-auto mb-3" aria-hidden="true">&#9888;</div>
+          <h2 class="h5 fw-bold text-dark mb-2">Yêu Cầu Quyền Quản Trị Viên (Admin)</h2>
+          <p class="text-secondary small mb-4" id="adminAuthGuardMessage">
+            Bạn cần đăng nhập với vai trò Quản trị viên (Admin) để sử dụng trang quản trị danh mục bộ thủ.
+          </p>
+          <a href="login.html" class="btn-chinese-primary py-2 px-4 text-decoration-none">
+            Đăng nhập Quản trị
+          </a>
+        </div>
+      </div>
+
+      <!-- Main Admin Radicals Content Panel -->
+      <div id="adminRadicalsMainContent">
+
+        <!-- Page Header & Action Bar -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <h1 class="h3 fw-bold text-dark mb-1">
+              Quản Trị Danh Mục Bộ Thủ
+            </h1>
+            <p class="text-secondary small mb-0">
+              Thêm mới, cập nhật, tra cứu và quản lý danh mục bộ thủ Khang Hy trong cơ sở dữ liệu hệ thống.
+            </p>
+          </div>
+          <div class="d-flex align-items-center gap-2 flex-shrink-0">
+            <button type="button" id="btnOpenCreateModal" class="btn-chinese-primary d-flex align-items-center gap-2">
+              <span aria-hidden="true" class="fw-bold fs-5 leading-none">+</span>
+              <span>Thêm bộ thủ mới</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter, Search & Catalog Overview Controls -->
+        <div class="creator-panel-card mb-4">
+          <div class="row g-3 align-items-end">
+            <!-- Client-side Search Input -->
+            <div class="col-12 col-md-8">
+              <label for="radicalSearchInput" class="form-label small fw-semibold text-secondary mb-1">
+                Tìm kiếm bộ thủ
+              </label>
+              <div class="input-group">
+                <input
+                  type="text"
+                  id="radicalSearchInput"
+                  class="form-control"
+                  placeholder="Tìm theo ký tự (木), Hán-Việt (Mộc), nghĩa tiếng Việt (Cây, gỗ)..."
+                  autocomplete="off"
+                >
+                <button
+                  type="button"
+                  id="searchClearBtn"
+                  class="btn btn-outline-secondary"
+                  aria-label="Xóa từ khóa tìm kiếm"
+                  title="Xóa tìm kiếm"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            <!-- Result Count -->
+            <div class="col-12 col-md-4 text-md-end">
+              <div id="radicalResultCount" class="badge-status badge-status-draft text-nowrap d-inline-block" aria-live="polite">
+                Đang tải danh mục...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Component Lifecycle State Container (Loading / Empty / Error) -->
+        <div id="radicalStateContainer" class="mb-4" aria-live="polite">
+          <!-- Dynamically managed by setComponentState() -->
+        </div>
+
+        <!-- Radicals Data Table Card -->
+        <div class="creator-panel-card p-0 overflow-hidden mb-4" id="radicalTableCard">
+          <div class="table-responsive-clean" style="max-width: 100%;">
+            <table class="table table-chinese align-middle mb-0 table-responsive-stacked" id="radicalTable">
+              <caption class="visually-hidden">Danh sách bộ thủ Khang Hy trong hệ thống</caption>
+              <thead>
+                <tr>
+                  <th scope="col" style="width: 70px;" class="text-center">ID</th>
+                  <th scope="col" style="width: 90px;" class="text-center">Ký tự</th>
+                  <th scope="col" style="width: 130px;">Pinyin</th>
+                  <th scope="col" style="width: 160px;">Nghĩa Hán-Việt</th>
+                  <th scope="col">Nghĩa tiếng Việt</th>
+                  <th scope="col" style="width: 140px;" class="text-center">Media</th>
+                  <th scope="col" style="width: 130px;" class="text-end pe-3">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="radicalTableBody">
+                <!-- Dynamically populated rows -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Accessible Client-side Pagination Navigation -->
+          <nav id="radicalPagination" class="pagination-container justify-content-end p-3 border-top flex-wrap gap-2" aria-label="Phân trang danh mục bộ thủ">
+            <div class="small text-secondary d-none" id="paginationSummary">
+              <!-- Summary populated dynamically (hidden per clean UI spec) -->
+            </div>
+            <div class="pagination-controls" id="paginationControls" role="group" aria-label="Điều khiển chuyển trang bộ thủ">
+              <!-- Buttons populated dynamically -->
+            </div>
+          </nav>
+        </div>
+
+      </div>
+
+    </div>
+      </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: CREATE / EDIT RADICAL DIALOG (<dialog>)                      -->
+  <!-- ===================================================================== -->
+  <dialog id="radicalFormModal" class="dialog-chinese p-0 rounded-3 shadow-lg border-0" aria-labelledby="modalFormTitle" aria-modal="true">
+    <div class="dialog-content p-4" style="max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto;">
+      <!-- Modal Header -->
+      <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom">
+        <h2 id="modalFormTitle" class="h5 fw-bold text-chinese-red mb-0">
+          Thêm Bộ Thủ Mới
+        </h2>
+        <button type="button" id="modalFormCloseBtn" class="btn-close" aria-label="Đóng hộp thoại"></button>
+      </div>
+
+      <p id="modalFormDesc" class="text-secondary small mb-3">
+        Nhập đầy đủ thông tin bộ thủ. Các trường đánh dấu (<span class="text-danger">*</span>) là bắt buộc.
+      </p>
+
+      <!-- Radical Form -->
+      <form id="radicalForm" novalidate>
+        <!-- Hidden input for edit mode radical ID -->
+        <input type="hidden" id="radicalFormId" value="">
+
+        <!-- Form-Level Error Alert -->
+        <div id="formGeneralError" class="alert alert-danger py-2 px-3 small mb-3 d-none" role="alert" aria-live="assertive"></div>
+
+        <div class="row g-3 mb-3">
+          <!-- Character Field -->
+          <div class="col-sm-4">
+            <label for="inputCharacter" class="form-label small fw-semibold text-dark mb-1">
+              Ký tự bộ thủ <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              id="inputCharacter"
+              class="form-control form-control-chinese font-chinese fs-4 text-center py-1"
+              maxlength="10"
+              required
+              placeholder="木"
+              autocomplete="off"
+            >
+            <div id="errorCharacter" class="invalid-feedback small"></div>
+          </div>
+
+          <!-- Pinyin Field -->
+          <div class="col-sm-8">
+            <label for="inputPinyin" class="form-label small fw-semibold text-dark mb-1">
+              Phiên âm Pinyin <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              id="inputPinyin"
+              class="form-control form-control-chinese"
+              maxlength="50"
+              required
+              placeholder="mù"
+              autocomplete="off"
+            >
+            <div id="errorPinyin" class="invalid-feedback small"></div>
+          </div>
+
+          <!-- Meaning Han-Viet Field -->
+          <div class="col-sm-6">
+            <label for="inputMeaningHanViet" class="form-label small fw-semibold text-dark mb-1">
+              Nghĩa Hán-Việt <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              id="inputMeaningHanViet"
+              class="form-control form-control-chinese"
+              maxlength="100"
+              required
+              placeholder="Mộc"
+              autocomplete="off"
+            >
+            <div id="errorMeaningHanViet" class="invalid-feedback small"></div>
+          </div>
+
+          <!-- Meaning Vietnamese Field -->
+          <div class="col-sm-6">
+            <label for="inputMeaningVi" class="form-label small fw-semibold text-dark mb-1">
+              Nghĩa tiếng Việt <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              id="inputMeaningVi"
+              class="form-control form-control-chinese"
+              maxlength="255"
+              required
+              placeholder="Cây, gỗ"
+              autocomplete="off"
+            >
+            <div id="errorMeaningVi" class="invalid-feedback small"></div>
+          </div>
+
+          <!-- Audio Pronunciation Control -->
+          <div class="col-12">
+            <label for="inputAudioUrl" class="form-label small fw-semibold text-dark mb-1 d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <span>File âm thanh phát âm <span class="text-muted fw-normal">(Tùy chọn)</span></span>
+              <span class="badge bg-light text-secondary border">Mặc định: Tự động phát âm chuẩn zh-CN</span>
+            </label>
+            <div class="input-group">
+              <input
+                type="text"
+                id="inputAudioUrl"
+                class="form-control form-control-chinese"
+                maxlength="500"
+                placeholder="Để trống để hệ thống tự động phát âm chuẩn zh-CN..."
+                autocomplete="off"
+              >
+              <button
+                type="button"
+                id="btnChooseAudioFile"
+                class="btn btn-chinese-secondary d-flex align-items-center gap-1"
+                title="Chọn tệp MP3 từ máy tính"
+              >
+                <span>Tải tệp MP3</span>
+              </button>
+              <button
+                type="button"
+                id="btnPreviewAudio"
+                class="btn btn-outline-secondary d-flex align-items-center gap-1"
+                title="Nghe thử phát âm"
+              >
+                <span aria-hidden="true">&#128266;</span>
+                <span id="btnPreviewAudioText">Nghe thử</span>
+              </button>
+            </div>
+            <input type="file" id="inputAudioFile" accept="audio/mp3,audio/*" class="d-none" aria-label="Tải lên tệp âm thanh MP3">
+            <div class="form-text small text-secondary mt-1">
+              Bạn có thể để trống (hệ thống tự động phát âm giọng chuẩn Bắc Kinh), tải tệp MP3 từ máy hoặc dán link URL. Nét vẽ tập viết được hệ thống tự động tạo dạng vector cho mọi chữ Hán.
+            </div>
+            <div id="errorAudioUrl" class="invalid-feedback small"></div>
+          </div>
+
+          <!-- Explanation Vietnamese Field -->
+          <div class="col-12">
+            <label for="inputExplanationVi" class="form-label small fw-semibold text-dark mb-1">
+              Giải thích học tập <span class="text-muted fw-normal">(Ghi nhớ ngắn, tối đa 1000 ký tự)</span>
+            </label>
+            <textarea
+              id="inputExplanationVi"
+              class="form-control form-control-chinese"
+              rows="3"
+              maxlength="1000"
+              placeholder="Giải thích hình thái, nguồn gốc gợi nhớ (ví dụ: Hình cây có thân, cành và rễ cắm sâu vào đất)..."
+            ></textarea>
+            <div id="errorExplanationVi" class="invalid-feedback small"></div>
+          </div>
+
+
+
+          <!-- Common Rank Group (50 Bộ Thủ Thông Dụng) -->
+          <div class="col-12">
+            <div class="card p-3 bg-light border-0 rounded-2">
+              <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" role="switch" id="checkIsCommonRank">
+                <label class="form-check-label fw-semibold small text-dark" for="checkIsCommonRank">
+                  Thuộc nhóm 50 Bộ Thủ Thông Dụng
+                </label>
+              </div>
+              <div id="commonRankInputContainer" class="d-none ps-4 pt-1">
+                <label for="inputCommonRank" class="form-label small fw-semibold text-secondary mb-1">
+                  Thứ hạng thông dụng (1 – 50) <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="number"
+                  id="inputCommonRank"
+                  class="form-control form-control-chinese"
+                  min="1"
+                  max="50"
+                  placeholder="1 - 50"
+                  style="max-width: 130px;"
+                >
+                <div id="errorCommonRank" class="invalid-feedback small"></div>
+                <div class="form-text small text-muted">
+                  Thứ hạng từ 1 đến 50, duy nhất không trùng lặp. Bỏ chọn công tắc để chuyển thành bộ thủ thường (Nhóm 164).
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Actions Footer -->
+        <div class="d-flex align-items-center justify-content-end gap-2 pt-3 border-top">
+          <button type="button" id="btnCancelFormModal" class="btn-chinese-secondary">
+            Hủy bỏ
+          </button>
+          <button type="button" id="btnSaveRadical" class="btn-chinese-primary">
+            <span id="saveRadicalBtnSpinner" class="spinner-border spinner-border-sm me-1 d-none" role="status" aria-hidden="true"></span>
+            <span id="saveRadicalBtnText">Lưu bộ thủ</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: DELETE CONFIRMATION DIALOG (<dialog>)                        -->
+  <!-- ===================================================================== -->
+  <dialog id="deleteRadicalModal" class="dialog-chinese p-0 rounded-3 shadow-lg border-0" aria-labelledby="deleteModalTitle" aria-modal="true">
+    <div class="dialog-content p-4" style="max-width: 480px; width: 100%;">
+      <!-- Header -->
+      <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom">
+        <h2 id="deleteModalTitle" class="h5 fw-bold text-danger mb-0">
+          Xác Nhận Xóa Bộ Thủ
+        </h2>
+        <button type="button" id="deleteModalCloseBtn" class="btn-close" aria-label="Đóng hộp thoại"></button>
+      </div>
+
+      <!-- Warning Note -->
+      <div class="alert alert-warning py-2 px-3 small mb-3" role="note">
+        <div class="d-flex align-items-start gap-2">
+          <span aria-hidden="true" class="fs-5">&#9888;</span>
+          <div>
+            <strong>Hành động mang tính vĩnh viễn:</strong>
+            <span>Bộ thủ bị xóa sẽ không thể hoàn tác. Nếu bộ thủ đang được tham chiếu bởi từ vựng, hệ thống sẽ ngăn chặn thao tác này.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Target Info Card -->
+      <div class="p-3 bg-light rounded-2 border mb-3 text-center">
+        <div class="text-muted small mb-1">Bộ thủ mục tiêu:</div>
+        <div id="deleteTargetCharacter" class="font-chinese text-chinese-red display-4 fw-bold mb-1">
+          —
+        </div>
+        <div class="fw-bold text-dark" id="deleteTargetMeaning">
+          —
+        </div>
+        <div class="text-secondary small mt-1">
+          Mã định danh ID: <code id="deleteTargetId" class="fw-bold">#—</code>
+        </div>
+      </div>
+
+      <!-- Error Feedback Area -->
+      <div id="deleteModalError" class="alert alert-danger py-2 px-3 small mb-3 d-none" role="alert" aria-live="assertive"></div>
+
+      <!-- Actions Footer -->
+      <div class="d-flex align-items-center justify-content-end gap-2 pt-3 border-top">
+        <button type="button" id="btnCancelDeleteModal" class="btn-chinese-secondary">
+          Hủy bỏ
+        </button>
+        <button type="button" id="btnConfirmDeleteRadical" class="btn btn-danger">
+          <span id="deleteRadicalBtnSpinner" class="spinner-border spinner-border-sm me-1 d-none" role="status" aria-hidden="true"></span>
+          <span id="deleteRadicalBtnText">Xác nhận xóa vĩnh viễn</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Global Toast Notification Container (WCAG 2.2 SC 4.1.3) -->
+  <div id="toastContainer" class="toast-container-custom" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Global Application Footer -->
+  <footer class="site-footer mt-auto py-4">
+    <div class="container-xl text-center">
+      <p class="text-muted small mb-0">
+        &copy; 2026 Hán Ngữ &amp; Bộ Thủ. Nền tảng học chữ Hán trực quan &amp; ôn tập thông minh SRS.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Verified Bootstrap 5.3.3 JS Bundle with Authenticated SRI -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Admin Radicals Page Controller Module -->
+  <!-- Management Workspace Layout & Sidebar Component -->
+  <script type="module" src="js/ui/management-layout.js?v=20261029_03"></script>
+
+  <script type="module" src="js/pages/admin-radicals-page.js?v=20261029_03"></script>
+
+</body>
+</html>
