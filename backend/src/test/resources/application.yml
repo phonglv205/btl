@@ -1,0 +1,85 @@
+server:
+  port: 8080
+  forward-headers-strategy: ${SERVER_FORWARD_HEADERS_STRATEGY:framework}
+
+context:
+  initializer:
+    classes: com.elearning.TestcontainersInitializer
+
+spring:
+  application:
+    name: elearning-backend-test
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/elearning_test?useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:test}
+    password: ${SPRING_DATASOURCE_PASSWORD:test}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 30000
+      connection-timeout: 20000
+      connection-init-sql: SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    validate-on-migrate: false
+    encoding: UTF-8
+    locations: classpath:db/migration
+    clean-disabled: true
+
+jwt:
+  secret: ${JWT_SECRET:test-only-jwt-secret-key-for-automated-tests-minimum-256-bits-length!}
+  expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  issuer: ${JWT_ISSUER:elearning-backend}
+
+app:
+  business-timezone: ${APP_BUSINESS_TIMEZONE:Asia/Ho_Chi_Minh}
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:${CORS_ALLOWED_ORIGINS:http://localhost:5500,http://127.0.0.1:5500,http://localhost:3000,http://127.0.0.1:3000}}
+    allowed-origin-patterns: ${APP_CORS_ALLOWED_ORIGIN_PATTERNS:${CORS_ALLOWED_ORIGIN_PATTERNS:https://*.github.io}}
+    allowed-methods: ${APP_CORS_ALLOWED_METHODS:GET,POST,PUT,PATCH,DELETE,OPTIONS}
+    allowed-headers: ${APP_CORS_ALLOWED_HEADERS:Authorization,Content-Type,Accept,Origin,X-Requested-With}
+    allow-credentials: ${APP_CORS_ALLOW_CREDENTIALS:false}
+    max-age-seconds: ${APP_CORS_MAX_AGE_SECONDS:3600}
+  demo:
+    seed-accounts: false
+  email:
+    verify-mx-record: false
+  auth:
+    require-registration-otp: false
+  rate-limit:
+    login:
+      max-attempts: ${APP_RATE_LIMIT_LOGIN_MAX_ATTEMPTS:10}
+      window-seconds: ${APP_RATE_LIMIT_LOGIN_WINDOW_SECONDS:60}
+  srs:
+    test-mode:
+      enabled: ${APP_SRS_TEST_MODE_ENABLED:false} # Mặc định automated tests backend chạy canonical SM-2
+      interval-minutes: ${APP_SRS_TEST_INTERVAL_MINUTES:2}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+
